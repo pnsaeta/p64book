@@ -34,7 +34,7 @@ but a little thought reveals a major concern: the value of $\delta z = \delta x 
 
 :::{figure} figs/Cauchy-Riemann.webp
 :width: 400px
-:label: Fig1
+:label: cauchy-riemann
 
 For the derivative of a complex function to exist, we must get the same limit as a point $(x,y)$ is approached from any direction.
 :::
@@ -46,18 +46,18 @@ If we assume that the limit is well-defined and independent of the direction of 
         u(x, y) - i v(x,y)
     }{\delta x + i \delta y}
 \end{equation}
-Let us suppose, on the one hand, that $\delta y = 0$ and that we approach the point $z$ parallel to the $x$ axis. Then Eq. \eqref{eq:CR0} becomes
-\begin{align}
+Let us suppose, on the one hand, that $\delta y = 0$ and that we approach the point $z$ parallel to the $x$ axis. Then [Eq. (%s)](#eq:CR0) becomes
+\begin{align*}
   f'(z) &= \lim_{\delta x\to0} \frac{[u(x+\delta x, y) - u(x,y)] +
   i[v(x+\delta x, y)-v(x, y)]}{\delta x}  \\
   &= \pdv{u}{x} + i\pdv{v}{x} \label{eq:CR1}
-\end{align}
+\end{align*}
 On the other hand, if we let $\delta x = 0$ and approach $z$ parallel to the imaginary axis, we get
-\begin{align}
+\begin{align*}
   f'(z) &= \lim_{\delta y\to0} \frac{[u(x, y + \delta y) - u(x,y)] +
   i[v(x, y+\delta y)-v(x, y)]} {i \delta y}  \\
   &= -i\pdv{u}{y} + \pdv{v}{y} \label{eq:CR2}
-\end{align}
+\end{align*}
 For Eqs. \eqref{eq:CR1} and \eqref{eq:CR2} to be consistent and yield a unique value for the derivative, their real and imaginary parts must be equal,
 \begin{equation}\label{eq:CR3}
   \boxed{
@@ -150,11 +150,11 @@ To prove Cauchy's integral theorem, we need to evaluate
     = \oint \left( u\dd{x} - v\dd{y}\right) + i\left(u\dd{y} + v\dd{x}\right)
 \end{equation*}
 
-Consider, first, the real part of the integrand. Comparison with Eq. \eqref{eq:CIT0} suggests that we take $u = F_x$ and $-v = F_y$ in Stokes's theorem to get
+Consider, first, the real part of the integrand. Comparison with [Eq. (%s)](#eq:CIT0) suggests that we take $u = F_x$ and $-v = F_y$ in Stokes's theorem to get
 \begin{equation*}
     \oint \left( u\dd{x} - v\dd{y}\right) = \iint \left(-\pdv{v}{x} - \pdv{u}{y}\right) \dd{x}\dd{y}
 \end{equation*}
-But by Eq. \eqref{eq:CR3}, the quantity in parentheses is zero. A similar argument shows that the imaginary part also vanishes, which proves the theorem. Goursat showed how to relax the constraint that the region be simply connected by making infinitely thin bridges between regions and showing that integrating on either side of the bridges produced contributions to the integral that exactly cancel.
+But by [Eq. (%s)](#eq:CR3), the quantity in parentheses is zero. A similar argument shows that the imaginary part also vanishes, which proves the theorem. Goursat showed how to relax the constraint that the region be simply connected by making infinitely thin bridges between regions and showing that integrating on either side of the bridges produced contributions to the integral that exactly cancel.
 
 ## Cauchy's Integral Formula
 
@@ -171,14 +171,14 @@ To prove the formula, note that we are free to distort the contour from $C$ thro
 \end{equation*}
 
 We can extend this result by differentiating both sides with respect to $z_0$:
-\begin{align}
+\begin{align*}
     f'(z_0) &= \frac{1}{2\pi i} \underset{C}{\oint}
     \frac{f(z)}{(z-z_0)^2} \dd{z} \\
     f^{\prime\prime}(z_0) &= \frac{2!}{2\pi i} \underset{C}{\oint}
     \frac{f(z)}{(z-z_0)^3}\dd{z} \\
     f^{(n)}(z_0) &= \frac{n!}{2\pi i} \underset{C}{\oint}
     \frac{f(z)}{(z-z_0)^{n+1}}\dd{z}
-\end{align}
+\end{align*}
 
 ## The Residue Theorem
 
@@ -197,22 +197,22 @@ Sometimes it is necessary to use a modified integrand so that the difference bet
 
 ### Computing Residues
 
-The residue is the coefficient of the $(z - z_0)^{-1}$ term in the [Laurent expansion](./FO-ComplexVariables.md#laurent-expansion). There are several ways to compute residues. The Laurent expansion of an $n$th-order pole at $z_0$ has the form
+The residue is the coefficient of the $(z - z_0)^{-1}$ term in the [Laurent expansion](#eq:Laurent). There are several ways to compute residues. The Laurent expansion of an $n$th-order pole at $z_0$ has the form
 \begin{equation}
   f(z) = \sum_{j=-n}^{\infty} a_j (z-z_0)^j
 \end{equation}
 
 For a simple pole, the sum begins at $n = -1$. One strategy to compute the residue, then, is to multiply $f(z)$ by $(z-z_0)$ and take the limit as $z \to z_0$:
-\begin{equation}\label{eq:blah}
+\begin{equation}
   \lim_{z\to z_0} [f(z) (z-z_0)] = \lim_{z\to z_0} \left[ a_{-1} + a_0 (z-z_0) + a_1 (z-z_0)^2 + \cdots \right] = a_{-1}
 \end{equation}
 It may be helpful to use l'Hôpital’s rule in evaluating the limit.
 
 The series for a second-order pole begins with $n = -2$. If we multiply $f(z)$ by $(z-z_0)^2$ and then differentiate once with respect to $z$ before taking the limit as $z \to z_0$, we get
-\begin{align}
+\begin{align*}
   \dv{}{z}[f(z) (z-z_0)^2] &= \dv{}{z} \left[ a_{-2} + a_{-1}(z-z_0) + a_0 (z-z_0)^2 + \cdots \right] \\
   \lim_{z \to z_0} \dv{}{z}[f(z) (z-z_0)^2] &= \lim_{z \to z_0} [a_{-1} + 2 a_0 (z-z_0) + \cdots] = a_{-1}
-\end{align}
+\end{align*}
 
 You can readily show by induction that for a $n$th-order pole,
 \begin{equation}
@@ -247,18 +247,26 @@ If a Laurent series exists, it is unique. For a simple (first-order) pole at $z_
 
 7. The **residue theorem** says that the integral around a closed contour of a function that is analytic on and in the contour *except* at a finite number $N$ of poles in the interior of the contour is equal to $2 \pi i$ times the sum of the residues at the $N$ poles.
 
-## Problems
+## Exercises
 
-1. Use Euler's identity to work out an expression for $\sin^3 \theta$ in terms of $\sin 3\theta$ and $\sin\theta$. Be sure to check your expression for a few values of $\theta$.
+:::{exercise}
 
-2. Simplify $\cos i z$ for $z = x + i y$.
+Use Euler's identity to work out an expression for $\sin^3 \theta$ in terms of $\sin 3\theta$ and $\sin\theta$. Be sure to check your expression for a few values of $\theta$.
 
-3. Show that both the real part and the imaginary part of a differentiable function of a complex variable satisfy Laplace's equation,
+:::
+
+:::{exercise}
+Simplify $\cos i z$ for $z = x + i y$.
+:::
+
+:::{exercise}
+Show that both the real part and the imaginary part of a differentiable function of a complex variable satisfy Laplace's equation,
 \begin{equation*}
     \pdvs{u}{x} + \pdvs{u}{y} = 0
 \end{equation*}
 and similarly for $v$.
+:::
 
-4. Show that $f(z) = \sqrt{z}$ is differentiable.
-
-Next: [Contour Integration](./FO-ContourIntegration.md)
+:::{exercise}
+Show that $f(z) = \sqrt{z}$ is differentiable.
+:::

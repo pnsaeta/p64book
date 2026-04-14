@@ -16,7 +16,7 @@ Given $\vb{b}$, the **Krylov set** is
 \begin{equation*}
   \left\{ \vb{b}, \mat{A}\cdot\vb{b}, \mat{A}^2\cdot\vb{b}, \ldots, \mat{A}^{l-1} \cdot \vb{b} \right\}
 \end{equation*}
-and I claim that the solution to Eq. \eqref{eq:mateq} is in $\mat{A}$'s Krylov set.
+and I claim that the solution to [Eq. (%s)](#eq:mateq) is in $\mat{A}$'s Krylov set.
 
 To prove the claim, starting from
 \begin{equation*}
@@ -34,11 +34,11 @@ Multiplying on the right by $\vb{b}$ completes the demonstration:
 \begin{equation}\label{eq:Krylov}
    \boxed{ \vb{x} = \mat{A}^{-1} \cdot\vb{b} = -\frac{1}{\alpha_0} \sum_{j=0}^{l-1} \alpha_{j+1} \mat{A}^j\cdot\vb{b} }
 \end{equation}
-If $l \ll \mathrm{dim}(\mat{A})$ — which is a **big if** — we can use this insight to develop an efficient way to solve Eq. \eqref{eq:mateq}. This approach is generally interesting and useful for very large sparse matrices.
+If $l \ll \mathrm{dim}(\mat{A})$ — which is a **big if** — we can use this insight to develop an efficient way to solve [Eq. (%s)](#eq:mateq). This approach is generally interesting and useful for very large sparse matrices.
 
 ## GMRES algorithm
 
-The **generalized minimum residual** method (GMRES) is a robust means of searching iteratively for an approximate solution to Eq. \eqref{eq:mateq} for *large* square matrices of rank $N$ by minimizing $\|\mat{A}\cdot\vb{x} - \vb{b} \|$ for $\vb{x}$ in a truncated (and orthogonalized) Krylov subspace of size $m \le N$.
+The **generalized minimum residual** method (GMRES) is a robust means of searching iteratively for an approximate solution to [Eq. (%s)](#eq:mateq) for *large* square matrices of rank $N$ by minimizing $\|\mat{A}\cdot\vb{x} - \vb{b} \|$ for $\vb{x}$ in a truncated (and orthogonalized) Krylov subspace of size $m \le N$.
 
 1. Set $\vb{r} \leftarrow \vb{b} - \mat{A}\cdot\vb{x}$ for a starting guess for an eigenvector $\vb{x}$.
 2. Normalize: $\mat{Q}_0 \leftarrow \vb{r} / \|\vb{r}\|$. That is, $\mat{Q}_0$ is the normalized column vector of size $N$ from which we will build a “quasi-Krylov” subspace.

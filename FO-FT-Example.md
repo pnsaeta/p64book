@@ -41,12 +41,12 @@ where
 ## Returning to the Time Domain
 
 Equation \eqref{eq:xtilde} gives the Fourier transform of the oscillator's position in terms of the Fourier transform of the forcing function $F_0(t)$. To see the behavior of the oscillator in the time domain, we now need to take the inverse Fourier transform:
-\begin{align}
+\begin{align*}
   x(t) &= \frac{1}{2\pi} \int_{-\infty}^\infty e^{-i\omega t} \int_{-\infty}^{\infty} \frac{F_0(t')/m}{\omega_0^2 - \omega^2 - 2 \beta i \omega} e^{i\omega t'} \dd{t'} \dd{\omega}
   \\
   &= \int_{-\infty}^{\infty}\dd{t'} F_0(t') \;
   \underbrace{ \frac{1}{2\pi m} \int_{-\infty}^{\infty} \dd{\omega} \frac{e^{-i\omega(t-t')}}{\omega_0^2 - \omega^2 - 2 \beta i \omega}}_{G(t-t')}
-\end{align}
+\end{align*}
 where I have interchanged the order of integration. To perform the integration over $\omega$, we can use a contour that closes on a semicircle at $R \to \infty$, either in the upper half-plane (if $t' > t$) or the lower half-plane (if $t' < t$).
 
 Where are the poles? At the zeros of $\omega^2 + 2 \beta i \omega - \omega_0^2$, which are
@@ -56,7 +56,7 @@ Where are the poles? At the zeros of $\omega^2 + 2 \beta i \omega - \omega_0^2$,
 Let $\omega_1 \equiv \sqrt{\omega_0^2 - \beta^2}$. For an under-damped system, the radical is real, so the poles lie in the LHP at $-i\beta \pm \omega_1$.
 
 Hence, if $t' > t$, we can close in the UHP and get $G(t'-t) = 0$. On the other hand, if $t > t'$, we must close the contour in the LHP, which means that we traverse the contour in the negative direction and that we enclose the two poles. Hence, for $t > t'$ we get
-\begin{equation}\label{eq:G}
+\begin{equation}
   G(t-t') = \frac{-2 \pi i}{2\pi m} \times \sum \text{residues}
 \end{equation}
 We may write the integrand as
@@ -98,7 +98,7 @@ Let's say that at $t = 0$ an oscillatory forcing function begins and operates fo
 \end{equation*}
 Note that $T$ is the time when the forcing function ceases.
 The Fourier transform  of $F(t)$ is
-\begin{align}
+\begin{align*}
     \tilde{F}(\omega) &= \int_{0}^{T} F_0 \frac{e^{i\Omega t} - e^{-i\Omega t}}{2i} e^{i\omega t}\dd{t}
     = \frac{F_0}{2i} \int_0^{T} \left(e^{i(\omega+\Omega)t} - e^{i(\omega-\Omega)t} \right)\dd{t}
     \\
@@ -113,13 +113,13 @@ The Fourier transform  of $F(t)$ is
         \bigg]
         \\
     &= F_0 \Omega \frac{e^{i \omega T}-1}{\omega^2 - \Omega^2}
-\end{align}
+\end{align*}
 
 By the convolution theorem, then,
-\begin{align}
+\begin{align*}
   x(t) &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \frac{F_0 \Omega}{m}
   \frac{e^{-i\omega t}}{\omega_0^2-\omega^2-2\beta i \omega} \frac{e^{i\omega T} - 1}{\omega^2 - \Omega^2} \dd{\omega}  
-\end{align}
+\end{align*}
 
 Evaluating this integral is somewhat tricky. Let's first clean up the integrand slightly by shifting the denominator to have positive $\omega^2$ in the first term and flipping the sign of the final numerator:
 \begin{equation}
@@ -171,7 +171,7 @@ and
   {\Delta e^{i\varphi} (-2\omega_1)}
 \end{equation}
 Summing these gives
-\begin{align}
+\begin{align*}
   a_{-1}(\omega_+) + a_{-1}(\omega_-) &=
   \frac{1}{2 \omega_1 \Delta} \bigg[
     e^{-i(\omega_+ t - \varphi)} - e^{-i(\omega_- t + \varphi )}
@@ -189,9 +189,9 @@ Summing these gives
     e^{-\beta t} \sin(\omega_1 t - \varphi)
     - e^{-\beta(t-T)} \sin(\omega_1(t-T) - \varphi)
   \bigg]
-\end{align}
+\end{align*}
 Since we close in the LHP, we traverse the contour in the negative direction, so these poles contribute $-2\pi i$ times the sum of the residues. Hence,
-\begin{align}
+\begin{align*}
   x(t) &= \frac{F \Omega}{2\pi m}(-2\pi i) \frac{-i}{\omega_1 \Delta} \bigg[
     e^{-\beta t} \sin(\omega_1 t - \varphi)
     - e^{-\beta(t-T)} \sin(\omega_1(t-T) - \varphi)
@@ -200,7 +200,7 @@ Since we close in the LHP, we traverse the contour in the negative direction, so
     e^{-\beta t} \sin(\omega_1 t - \varphi)
     - e^{-\beta(t-T)} \sin(\omega_1(t-T) - \varphi)
   \bigg] \label{eq:case2}
-\end{align}
+\end{align*}
 This is the entire solution for case 2, since we get nothing from the poles on the real axis.
 
 ### Case 3 — $0 < t <T$
@@ -248,7 +248,7 @@ since shifting the argument of the sine by $2\pi N$ doesn't change the value. So
 ## Solution
 
 Let's reprise the definitions we've made:
-\begin{align}
+\begin{align*}
   \beta &= \frac{b}{2m}  &\qquad
   \omega_0 &= \sqrt{k/m}  \\
   T &= \frac{2\pi N}{\Omega} &\qquad
@@ -260,7 +260,7 @@ Let's reprise the definitions we've made:
   \gamma &= \Omega^2 - \omega_0^2 &\qquad
   \delta &= \sqrt{\gamma^2 + 4 \beta^2 \Omega^2}  \\
   \tan \psi &= \frac{2 \beta \Omega}{\gamma} 
-\end{align}
+\end{align*}
 
 In terms of these definitions, the solution for $x(t)$ is
 \begin{equation}\label{eq:amazing}

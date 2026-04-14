@@ -23,7 +23,7 @@ However, having a magnitude and direction is not quite a sufficient definition f
 
 :::{figure} figs/vector-addition.webp
 :width: 200px
-:label: Fig1
+:label: vector-addition
 
 Addition of vectors: $\vb{C} = \vb{A} + \vb{B}$. Note that $\vb{B} + \vb{A}$, shown dashed, yields the same vector $\vb{C}$. In other words, vector addition is **commutative**.
 :::
@@ -102,7 +102,7 @@ $|\vb{a}| = a$.
 (complex-spaces)=
 ### Complex Spaces
 
-However, if the vector space is over the field of complex numbers, then the inner product defined in [Eq. %s](#eq:innerproduct) won't generally produce a real nonnegative value that can represent the "length" of the vector. In this case, we modify the definition of the inner product by taking the complex conjugate of the first argument:
+However, if the vector space is over the field of complex numbers, then the inner product defined in [Eq. (%s)](#eq:innerproduct) won't generally produce a real nonnegative value that can represent the "length" of the vector. In this case, we modify the definition of the inner product by taking the complex conjugate of the first argument:
 \begin{equation}
   \langle \vb{a}, \vb{b} \rangle = \sum_{i=1}^N (a_i)^* b_i
 \end{equation}
@@ -205,5 +205,3 @@ The second is to find the solutions to
   \mat{A} \cdot \vb{x} = \lambda \vb{x}
 \end{equation}
 Such solutions $\vb{x}$ are called **eigenvectors** and the corresponding values of $\lambda$ are the **eigenvalues**. Because [Eq. (%s)](#eq:eigenvector) is homogeneous in $\vb{x}$, eigenvectors may be arbitrarily scaled. However, eigenvalues $\lambda$ are uniquely determined by the matrix $\mat{A}$.
-
-Next: [Norms](./LA-Norms.md)

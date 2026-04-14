@@ -1,10 +1,10 @@
 # The Gibbs Phenomenon
 
-We saw on [the previous page](./FO-FourierSeries.md) that the Fourier series for a square wave overshot the mark at the point of discontinuity at $t = 0$ where the square wave jumps from $-1$ to $1$, as illustrated in Fig.&nbsp;1.
+We saw on [the previous page](./FO-FourierSeries.md) that the Fourier series for a square wave overshot the mark at the point of discontinuity at $t = 0$ where the square wave jumps from $-1$ to $1$, as illustrated in [Figure %s](#gibbs-near-zero).
 
 :::{figure} figs/square-near-zero.webp
 :width: 500px
-:label: Fig1
+:label: gibbs-near-zero
 
 At the point of discontinuity at $t = 0$, the series is clearly converging to the midpoint between the limit values on either side. As the number of terms increases, the transition from $-1$ to $1$ grows narrower, but the **Gibbs** overshoot phenomenon persists.
 :::
@@ -30,16 +30,16 @@ where I have let $\omega = 2 \pi / T$ for notational convenience.
 ## Getting Rid of $1/n$
 
 If we could get rid of the $1/n$ term inside the sum, we would have a geometric series. Suppose we take a time derivative of $f(t)$. Just to be sure we don't run into any issues as the upper limit of the sum tends to infinity, let us use an explicit upper limit. That is, let
-\begin{equation}\label{eq:g}
+\begin{equation}
   g_N(t) = \frac{4}{\pi} \Im \sum_{m = 0}^N \frac{1}{1 + 2m} e^{i(1+2m)\omega t}
 \end{equation}
 so that $f(t) = \lim_{N \to \infty} g_N(t)$. There is no problem differentiating the finite series $g_N(t)$:
-\begin{equation}\label{eq:gprime}
+\begin{equation}
   g'_N(t) = \frac{4}{\pi} \Im \sum_{m = 0}^N i \omega e^{i(1+2m)\omega t}
   = \frac{4\omega}{\pi} \Im \left( ie^{i\omega t} \sum_{m=0}^N e^{i 2 m \omega t} \right)
 \end{equation}
 The series is geometric, with ratio $r = e^{2i\omega t}$; we know how to sum such series!
-\begin{equation}\label{eq:gprimesum}
+\begin{equation}
   g'_N(t) = \frac{4 \omega}{\pi} \Im \left( ie^{i\omega t} \frac{1 - e^{i 2(N+1) \omega t}}{1 - e^{2i\omega t}} \right)
 \end{equation}
 It is often handy to symmetrize the numerator and denominator, which we could do by factoring out $e^{i(N+1)\omega t}$ from the numerator and $e^{i\omega t}$ from the denominator:
@@ -72,7 +72,7 @@ where $x_\text{peak} = \omega t_\text{peak} = \frac{2\pi}{T} \frac{T}{4(N+1)} = 
     g_N(t_\text{peak}) \approx \frac{2}{\pi} \int_0^{\frac{\pi}{2(N+1)}} \frac{\sin2(N+1)x}{x} \dd{x}
 \end{equation*}
 We can rewrite this a bit by letting $y = 2(N+1)x$, so that
-\begin{equation}\label{eq:gNt}
+\begin{equation}
   g_N(t_\text{peak}) \approx \frac{2}{\pi} \int_0^{\pi} \frac{\sin y}{y}\dd{y}
 \end{equation}
 Note that all dependence on $N$ has dropped out, provided that $N$ is large enough to allow the denominator to be approximated as $x$.
@@ -95,12 +95,11 @@ from scipy.integrate import quad
 1.1789797
 ~~~~
 
-So, the height of the peak should be 1.179, which does indeed seem to be consistent with [Figure     2](Fig2).
+So, the height of the peak should be 1.179, which does indeed seem to be consistent with [Figure %s](#gibbs-overshoot).
 
 :::{figure} figs/Gibbs-overshoot.webp
 :width: 400px
-:label: Fig2
+:label: gibbs-overshoot
 
-Zooming in on the Gibbs peak near $t = 0$, using a sum through $N=999$. The peak does indeed seem consistent with $\frac{2}{\pi} \text{Si}(\pi) \approx 1.179$. 
+Zooming in on the Gibbs peak near $t = 0$, using a sum through $N=999$. The peak does indeed seem consistent with $\frac{2}{\pi} \text{Si}(\pi) \approx 1.179$.
 :::
-

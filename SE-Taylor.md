@@ -10,37 +10,41 @@ Taylor's expansion is a way of approximating a function $f(x)$ in the neighborho
 where the inequality comes from ignoring higher-order terms.
 
 A useful way to bound the error associated with ignoring those terms is to integrate the $n$th derivative from $a$ to $x$ $n$ times:
-\begin{align}
+\begin{align*}
   \int_a^{x_{n-1}} f^{(n)} \dd{x_n} &= f^{(n-1)}(x_{n-1}) - f^{(n-1)}(a)  \\
   \int_a^{x_{n-2}} \dd{x_{n-1}} \int_a^{x_{n-1}} \dd{x_{n}} f^{(n)}(x_n) &= f^{(n-2)}(x_{n-2}) - f^{(n-2)}(a) -(x_{n-2} - a) f^{(n-1)}(a)  \\
   \cdots \qquad & \qquad \cdots  \\
-  &= f(x) - f(a) -(x-a) f'(a) - \cdots - \frac{(x-a)^{n-1}}{(n-1)!} f^{(n-1)}(a)
-\end{align}
+  &= f(x) - f(a) -(x-a) f'(a) - \cdots  \\
+  & \qquad - \frac{(x-a)^{n-1}}{(n-1)!} f^{(n-1)}(a)
+\end{align*}
 Rearranging slightly gives
 \begin{equation}\label{eq:taylor2}
-  f(x) = \sum_{i=0}^{n-1} \frac{(x-a)^i}{i!} f^{(i)}(a) + R_n
+  f(x) = \sum_{\nu=0}^{n-1} \frac{(x-a)^\nu}{\nu!} f^{(\nu)}(a) + R_n
 \end{equation}
 where the remainder is the $n$-dimensional integral,
 \begin{equation*}
     R_n = \int_a^x \dd{x_1} \cdots \int_a^{x_{n}} \dd{x_n} \; f^{(n)}(x_n) = \frac{(x-a)^n}{n!} f^{(n)}(\xi)
 \end{equation*}
-for some value $a \le \xi \le x$ (by the mean value theorem). [Equation %s](#eq:taylor2), with the explicit form of the residual $R_n$ is a particularly powerful way of not only estimating functions but also the magnitude of the error associated with a finite series.
+for some value $a \le \xi \le x$ (by the mean value theorem). [Equation (%s)](#eq:taylor2), with the explicit form of the residual $R_n$ is a particularly powerful way of not only estimating functions but also the magnitude of the error associated with a finite series.
 
 ## Some Important Taylor Series
 
 Physicists should know the following series cold; they arise very frequently in physics and it is worth your time to learn so well that you don't need to think about them. (Actually, each of these is a **Maclaurin series**, which is a form of Taylor series in which the derivatives are evaluated at $a = 0$):
 
-\begin{align}
+:::{math}
+:enumerated: false
+\begin{align*}
   e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots &  &-\infty < x <\infty  \\
   \sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots &  &-\infty < x <\infty  \\
   \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots &  &-\infty < x <\infty \\
-  \sinh x &= x + \frac{x^3}{3!} + \frac{x^5}{5!} + \frac{x^7}{7!} + \cdots &  &-\infty < x <\infty  \\
-  \cosh x &= 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \frac{x^6}{6!} + \cdots &  &-\infty < x <\infty \\
+  \sinh x &= \frac{e^x - e^{-x}}{2} = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \frac{x^7}{7!} + \cdots &  &-\infty < x <\infty  \\
+  \cosh x &= \frac{e^x+e^{-x}}{2} = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \frac{x^6}{6!} + \cdots &  &-\infty < x <\infty \\
   \frac{1}{1-x} &= 1 + x + x^2 + x^3 + x^4 + \cdots & & -1 < x < 1  \\
   \ln(1+x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots &  &-1 < x \le 1  \\
   (1+x)^n &= 1 + n x + \frac{n(n-1)}{2!} x^2 + \frac{n(n-1)(n-2)}{3!} x^3 + \cdots
-  & & -1 < x < 1 \tag{binomial}
-\end{align}
+  & & -1 < x < 1 %\tag{binomial}
+\end{align*}
+:::
 Clearly, the radius of convergence of the logarithmic series does not include $x = -1$, which generates a divergent harmonic series. For the **binomial series**, the series terminates when $n$ is a positive integer and so converges for all $x$. When $n$ is not a positive integer, the series does not terminate and may not converge.
 
 ## Evaluating Limits
@@ -64,4 +68,3 @@ Ultimately, the justification of l'Hôptial's rule comes from Taylor series, whi
     = \frac12
 \end{equation*}
 No need to compute derivatives (if you already know the Taylor series)! Oftentimes, this approach is much simpler than (successive) "trips to the hospital."
-[Next: Manipulating Series](./SE-Manipulate.md)

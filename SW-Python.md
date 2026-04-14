@@ -21,7 +21,7 @@ Inside `myfunc`, you can treat `args` as an ordinary tuple and `kwargs` as an or
 
 ## Classes
 
-Classes in Python may have both **data** and **function** members (function methods are also known as **methods**). The purpose of classes is to associate the two, so you don't have to pass a laundry list of parameters to every function that involves the object. Rather, the member function gets passed a reference to the object itself, from which it can access whichever data members or functions it needs. Classes have a number of standard functions that they may override to do common tasks. I'll illustrate with an example
+Classes in Python may have both **data** and **function** members (function members are also known as **methods**). The purpose of classes is to associate the two, so you don't have to pass a laundry list of parameters to every function that involves the object. Rather, the member function gets passed a reference to the object itself, from which it can access whichever data members or functions it needs. Classes have a number of standard functions that they may override to do common tasks. I'll illustrate with an example
 
 ~~~~ python
 class FourierExpansion:

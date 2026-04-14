@@ -12,7 +12,7 @@ Square matrices have a number of interesting properties and deserve special atte
 - a **normal** matrix commutes with its conjugate transpose, $\mat{N}\cdot\hc{N} = \hc{N}\cdot\mat{N}$, which means that you get the same matrix regardless of the order in which you multiply them.
 - the inverse of a **unitary** matrix is equal to its conjugate transpose: $\mat{U}^{-1} = \hc{U}$. Unitary matrices preserve the length of a vector. The time evolution operator in quantum mechanics may be represented by a unitary matrix whose matrix elements generally depend on time $t$.
 
-### Question
+:::{exercise}
 
 1. Consider the matrices
 \begin{equation*}
@@ -32,6 +32,7 @@ Square matrices have a number of interesting properties and deserve special atte
     \end{pmatrix}
 \end{equation*}
 Which of these are (a) orthogonal? (b) Hermitian? (c) Unitary?
+:::
 
 ## Identity Matrix
 

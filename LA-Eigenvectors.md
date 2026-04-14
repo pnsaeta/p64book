@@ -25,7 +25,7 @@ which requires that
 \begin{equation}\label{eq:constraint}
     x = -(y + z)
 \end{equation}
-This is the equation of a plane; $y$ and $z$ are arbitrary, but once they are specified, there is a unique value of $x$. We can construct a basis for the nullspace by letting each of the free variables ($y$ and $z$) be zero and forming the vector consistent with Eq. \eqref{eq:constraint}. Hence, the vectors $\begin{pmatrix} -1 & 1 & 0 \end{pmatrix}^{\rm T}$ and $\begin{pmatrix} -1 & 0 & 1\end{pmatrix}^{\rm T}$ constitute a basis for the nullspace.
+This is the equation of a plane; $y$ and $z$ are arbitrary, but once they are specified, there is a unique value of $x$. We can construct a basis for the nullspace by letting each of the free variables ($y$ and $z$) be zero and forming the vector consistent with [Eq. (%s)](#eq:constraint). Hence, the vectors $\begin{pmatrix} -1 & 1 & 0 \end{pmatrix}^{\rm T}$ and $\begin{pmatrix} -1 & 0 & 1\end{pmatrix}^{\rm T}$ constitute a basis for the nullspace.
 
 What are the eigenvalues and eigenvectors of $\mat{A}$? That is, for what values of $\vb{x}$ and $\lambda$ is
 \begin{equation*}
@@ -38,13 +38,13 @@ For a nontrivial value of $\vb{x}$ to satisfy this equation, the matrix $\mat{A}
     \mathrm{det} \begin{pmatrix} 1 - \lambda & 1 & 1 \\ 1 & 1 - \lambda & 1 \\ 1 & 1 & 1 - \lambda \end{pmatrix} = 0
 \end{equation*}
 Expanding in minors gives
-\begin{align}
+\begin{align*}
     (1-\lambda)[(1-\lambda)^2 - 1] + 1 [1 - (1-\lambda)] + 1 [1 - (1-\lambda)] &= 0  \\
     (1-\lambda)(-2\lambda + \lambda^2) + 2 \lambda &= 0  \\
     \lambda \left[(1-\lambda)(\lambda-2)+2\right] &= 0  \\
     \lambda \left[-\lambda^2 +3\lambda -2 + 2\right] &= 0  \\
     \lambda^2 (3 - \lambda)  &= 0 
-\end{align}
+\end{align*}
 Two eigenvalues are 0, and a third is 3. What are the corresponding eigenvectors? I'll start with $\lambda = 3$ and substitute into $\mat{A} - \lambda\mat{I}$ to get
 \begin{equation*}
     \begin{pmatrix}
@@ -122,5 +122,3 @@ and then normalizing
 \end{equation*}
 
 While Gram-Schmidt orthogonalization is mathematically sound, the good folks who wrote *Numerical Recipes* point out that “because of the build-up of roundoff errors, naïve Gram-Schmidt orthogonalization is *terrible*. (Emphasis in the original.) They go on to explain that the right way to build an orthonormal basis for a subspace is by [singular value decomposition](./LA-NumericalLinearAlgebra.md#singular-value-decomposition) (SVD).
-
-Next: [Numerical Linear Algebra](./LA-NumericalLinearAlgebra.md)

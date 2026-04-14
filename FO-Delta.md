@@ -80,11 +80,11 @@ where $\mu$ is the mean value of $g(x)$, which here is zero by symmetry.
 
 ## Summary
 
-\begin{align}
+\begin{align*}
   \int \delta(x)\dd{x} &= 1,\text{ provided that we integrate over 0} \\
   \int \delta(x - x_0) f(x) \dd{x} &= f(x_0),\text{  provided that we integrate over $x_0$} \\
   \int \delta(kx) f(x) \dd{x} &= \frac{1}{k} f(0),\text{  provided that we integrate over 0}
-\end{align}
+\end{align*}
 
 ## Fourier Representation of $\delta(x)$
 
@@ -118,7 +118,7 @@ Let's see if we can evaluate this integral using contour integration on the comp
 \end{equation*}
 so that the path includes the integral we want (going from $-\infty$ to $\infty$ along the real axis) and then finding a way to close the contour that doesn't add anything to the integral.
 
-Suppose that $x_n > 0$. Then if we close along a semicircle at $ R = \infty $ in the upper half-plane (UHP), as illustrated in [Figure %s](UHP), along that path we have $z = R e^{i \theta}$ so that $\dd{z} = iR e^{i \theta} \dd{\theta}$:
+Suppose that $x_n > 0$. Then if we close along a semicircle at $ R = \infty $ in the upper half-plane (UHP), as illustrated in [Figure %s](#UHP), along that path we have $z = R e^{i \theta}$ so that $\dd{z} = iR e^{i \theta} \dd{\theta}$:
 \begin{equation*}
     I_{\text{semicircle}} = \frac{1}{2\pi i} \int_0^{\pi} \frac{e^{i x_n R (\cos\theta + i\sin\theta)}}{R e^{i\theta}} i R e^{i\theta}\dd{\theta} = \frac{1}{2\pi} \int_{0}^{\pi} e^{ix_nR\cos\theta}
     e^{-x_n R \sin\theta} \dd{\theta}
@@ -132,7 +132,7 @@ In the UHP, the second exponential goes strongly to zero as $R \to \infty$, whil
 Contour closing in the upper half-plane appropriate when $x_n > 0$.
 :::
 
-We now need to evaluate $I$ along the illustrated path. The integrand has a simple pole at $z = 0$ which lies exactly along the path. We can either deviate the path on a tiny semicircular path passing underneath the origin, which puts the pole inside the path, or deviate on a tiny semicircle above the origin, which will exclude the pole from the path. I'll take the former choice, as illustrated in the [Figure %s](Cauchy).
+We now need to evaluate $I$ along the illustrated path. The integrand has a simple pole at $z = 0$ which lies exactly along the path. We can either deviate the path on a tiny semicircular path passing underneath the origin, which puts the pole inside the path, or deviate on a tiny semicircle above the origin, which will exclude the pole from the path. I'll take the former choice, as illustrated in the [Figure %s](#Cauchy).
 
 :::{figure} figs/CauchyPValue.webp
 :width: 300px
@@ -162,7 +162,7 @@ If, on the other hand, $x_n < 0$, we must close in the lower half-plane (LHP). B
 \begin{equation*}
     b(x_n) = -\frac12 \qquad\text{if}\qquad x_n < 0
 \end{equation*}
-But this is *exactly* what we need. If $x_1$ and $x_2$ have the same sign, then they integrate to give the same value (either $\frac12$ or $-\frac12$) and cancel one another in Eq. \eqref{eq:a}. If they straddle zero and $x_2 > x_1$ then the integral gives $\frac12 - (-\frac12) = 1$, as we expect for a $\delta$ function: integrating over where it turns on should give unity. If $x_1$ and $x_2$ straddle in the opposite order, then we get $-1$, again as we expect. Therefore,
+But this is *exactly* what we need. If $x_1$ and $x_2$ have the same sign, then they integrate to give the same value (either $\frac12$ or $-\frac12$) and cancel one another in [Eq. (%s)](#eq:a). If they straddle zero and $x_2 > x_1$ then the integral gives $\frac12 - (-\frac12) = 1$, as we expect for a $\delta$ function: integrating over where it turns on should give unity. If $x_1$ and $x_2$ straddle in the opposite order, then we get $-1$, again as we expect. Therefore,
 \begin{equation*}
     \delta(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ik x}\dd{k}
 \end{equation*}

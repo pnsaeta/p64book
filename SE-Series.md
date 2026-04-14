@@ -18,15 +18,14 @@ includes terms with higher powers of $\theta$ than the first. However, if we ign
 \end{equation*}
 which is the equation of a simple harmonic oscillator and has a solution we can readily compute.
 
-Key issues we need to understand include:
+:::{note} Key issues we need to understand include:
 
 1. Does an infinite series converge?
 2. Can we find a closed-form expression for the infinite sum?
 3. Can a series be manipulated term by term?
+:::
 
-## Examples
-
-### Harmonic Series
+## Example: Harmonic Series
 
 The **harmonic series**,
 \begin{equation*}
@@ -41,17 +40,17 @@ does not converge, even though its terms tend to zero as $n \to \infty$. Its div
 The harmonic series is represented by the area shaded blue of the bars of height $1$, $\frac12$, $\frac13$, etc. The area of the bars is greater than the area under the curve $1/x$ (shown in red), since the curve is everywhere contained within a bar. Since $\int_1^x \frac1{x'}\dd{x'} = \ln x$, which slowly diverges as $x\to\infty$, the harmonic series diverges even though its individual terms tend to zero.
 :::
 
-### Geometric Series
+## Example: Geometric Series
 
 Successive terms of a **geometric series** form a fixed ratio $r$:
 \begin{equation*}
     S_N = a_0(1 + r + r^2 + \cdots r^N) = \sum_{n=0}^N a_0 r^n
 \end{equation*}
 There is a nifty trick for summing a (finite) geometric series. Consider $r S_N$:
-\begin{align}
+\begin{align*}
     S_N &= a_0 (1 + r + r^2 + \cdots + r^N) \\
     r S_N &= a_0(\hphantom{1 + } \;\, r + r^2 + \cdots + r^N + r^{N+1})
-\end{align}
+\end{align*}
 If we now subtract the second line from the first, we get
 \begin{equation}
   \label{eq:geo}
@@ -77,15 +76,16 @@ It is often necessary to know whether an infinite series converges to a finite v
 \end{equation*}
 4. **Integral test**: The caption to [Figure %s](#harmonic-series-fig) above illustrates using an integral test
 
-### Exercises
+:::{note} Exercises
 
-1. Use numpy to confirm [Eq. %s](#eq:geo) for $r = 0.99$ and $N=100$.
+1. Use numpy to confirm [Eq. (%s)](#eq:geo) for $r = 0.99$ and $N=100$.
 
 2. Does the series $\displaystyle \sum_{n=2}^{\infty} \frac{1}{n \ln n}$ converge?
 
 3. (a) Show that the series $\displaystyle \sum_{n=2}^\infty \frac{1}{n(\ln n)^2}$ converges. (b) Use numpy to sum the terms through $n = 100,000$. You should get 2.022 883 9. (c) Use an integral to obtain the sum of the infinite series to six significant figures.
 
-4.. Does the series $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)}$ converge? If it does, can you sum it?
+4. Does the series $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)}$ converge? If it does, can you sum it?
+:::
 
 ## Riemann Zeta Function
 
@@ -94,12 +94,13 @@ Another series that frequently arises in physical theory is the **Riemann zeta**
   \zeta(\nu) = \sum_{n=1}^\infty \frac1{n^{\nu}}
 \end{equation}
 If $\nu=1$, this series becomes the harmonic series, which we know to be divergent. For $\nu < 1$ it diverges more rapidly, but for $\nu > 1$ we can use an integral test to check convergence:
-\begin{equation*}
-    \zeta(\nu) = \sum_{n=1}^\infty \frac1{n^{\nu}}
-    < 1 + \int_2^{\infty} (x-1)^{-\nu} \dd{x}
-    = 1 + \left.\frac{(x-1)^{1-\nu}}{1-\nu}\right|_{x=2}^{\infty} = 1 + \frac{1}{\nu-1} = \frac{\nu}{\nu-1} < \infty
+\begin{align*}
+    \zeta(\nu) &= \sum_{n=1}^\infty \frac1{n^{\nu}}
+    < 1 + \int_2^{\infty} (x-1)^{-\nu} \dd{x} \\
+    &= 1 + \left.\frac{(x-1)^{1-\nu}}{1-\nu}\right|_{x=2}^{\infty} \\
+    & = 1 + \frac{1}{\nu-1} = \frac{\nu}{\nu-1} < \infty
     \qquad\text{when } \nu > 1
-\end{equation*}
+\end{align*}
 
 :::{figure} figs/zeta.webp
 :width: 400px
@@ -136,7 +137,7 @@ The grouping seems clearly to show that $A < 1$. We could also establish a lower
     A = \left(1 - \frac12\right) + \left(\frac13 - \frac14\right) + \left(\frac15 - \frac16\right) + \cdots
 \end{equation*}
 which shows that $A > \frac12$. As shown, for example, in Arfken, we could also group in the following way
-\begin{align}
+\begin{align*}
   A &= \left(1 + \frac13 + \frac15 \right) - \left(\frac12\right) + \left(
     \frac17 + \frac19 + \frac{1}{11} + \frac{1}{13} + \frac{1}{15}
   \right)
@@ -144,7 +145,7 @@ which shows that $A > \frac12$. As shown, for example, in Arfken, we could also 
   \\
   &\qquad - \left(\frac14\right) + \left( \frac{1}{17} + \cdots + \frac{1}{25}\right) - \left(\frac16 \right) + \cdots
   \label{eq:altharm}
-\end{align}
+\end{align*}
 
 :::{figure} figs/altharmonic.webp
 :width: 400px
@@ -153,7 +154,7 @@ which shows that $A > \frac12$. As shown, for example, in Arfken, we could also 
 Partial sums of the alternating harmonic series as grouped as illustrated in [Eq. (%s)](#eq:altharm), which demonstrates convergence to 3/2.
 :::
 
-Following is the matplotlib code to generate the figure:
+Here is the matplotlib code to generate the figure:
 
 ~~~~ python
 from scipy.interpolate import make_interp_spline
@@ -185,5 +186,3 @@ ax.set_xlabel("Number of terms in sum, $n$")
 ax.set_ylabel("Partial sum, $S_n$")
 ax.axhline(1.5)
 ~~~~
-
-Next: [Taylor Series](./SE-Taylor.md)

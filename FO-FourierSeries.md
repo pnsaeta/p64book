@@ -17,7 +17,7 @@ for all $t$. You are already familiar with a large class of periodic functions, 
 
 :::{figure} figs/periodic.webp
 :width: 600px
-:label: Fig1
+:label: example-periodic-functions
 
 A few functions with period $T$.
 :::
@@ -29,17 +29,17 @@ Before we attack the general theory, I have to relate the most memorable "little
     \sin^2\theta = \frac{1 - \cos2\theta}{2} \qqtext{or}
     \cos^2\theta = \frac{1 + \cos 2\theta}{2}
 \end{equation*}
-and actually perform the integration. However, as illustrated in Fig.&nbsp;2, if the interval over which you integrate has symmetry such that $\sin^2\theta$ and $\cos^2\theta$ have the same area, then by the Pythagorean theorem, each must average to 1/2.
+and actually perform the integration. However, as illustrated in [Figure %s](#integrating-trig-squared), if the interval over which you integrate has symmetry such that $\sin^2\theta$ and $\cos^2\theta$ have the same area, then by the Pythagorean theorem, each must average to 1/2.
 Therefore,
-\begin{align}
+\begin{align*}
   \int_0^T \sin^2 \left(\frac{2\pi t}{T}\right) \dd{t} &= \frac{T}{2}   \\
   \int_0^T \cos^2 \left(\frac{2\pi t}{T}\right) \dd{t} &= \frac{T}{2}  
-\end{align}
+\end{align*}
 
 Easy, peasy!!
 :::{figure} figs/nifty.webp
 :width: 600px
-:label: Fig2
+:label: integrating-trig-squared
 
 Over the interval shaded in the figure, the area under the curves for $\sin^2\theta$ and $\cos^2\theta$ are the same, and since they sum to 1 by the Pythagorean theorem, $\sin^2\theta + \cos^2\theta = 1$, each has the average value of 1/2.
 :::
@@ -71,24 +71,27 @@ and we may now show that the basis functions,
 \end{equation*}
 are orthogonal to one another with this definition of inner product.
 That is,
-\begin{align}
+\begin{equation}
   \int_0^T \sin\left(\frac{m 2\pi t}{T}\right)
-  \sin\left(\frac{n 2\pi t}{T}\right) \dd{t} &= \begin{cases}
+  \sin\left(\frac{n 2\pi t}{T}\right) \dd{t} = \begin{cases}
   \frac{T}{2} & m = n \\
   0 & m \ne n
   \end{cases} \label{eq:sinsin}
-   \\
+\end{equation}
+\begin{equation}
   \int_0^T \sin\left(\frac{m 2\pi t}{T}\right)
-  \cos\left(\frac{n 2\pi t}{T}\right) \dd{t} &= 0
-  \\
-   \label{eq:thisone}
+  \cos\left(\frac{n 2\pi t}{T}\right) \dd{t} = 0
+  \label{eq:sincos}
+\end{equation}
+\begin{equation}
+   \label{eq:coscos}
   \int_0^T \cos\left(\frac{m 2\pi t}{T}\right)
-  \cos\left(\frac{n 2\pi t}{T}\right) \dd{t} &= \begin{cases}
+  \cos\left(\frac{n 2\pi t}{T}\right) \dd{t} = \begin{cases}
   T & m = n = 0 \\
   \frac{T}{2} & m = n > 0 \\
   0 & m \ne n
   \end{cases}
-\end{align}
+\end{equation}
 Can we prove these?
 
 I will first prove [Eq. (%s)](#eq:sinsin) using "classic trig". The proof relies on the trigonometric identity
@@ -136,7 +139,7 @@ If $m\ne n$ we get the same expression with $m+n \to m-n$, which vanishes for th
 
 ### Easier Version Using Complex Exponentials
 
-To illustrate an (allegedly) easier approach that uses complex exponentials, I will now attempt a proof of [Eq. (%s)](#eq:thisone). To simplify the notation, I will use $\omega = 2 \pi /T$. We will need to know how to evaluate the single (simple) integral for integral $N$:
+To illustrate an (allegedly) easier approach that uses complex exponentials, I will now attempt a proof of [Eq. (%s)](#eq:sincos). To simplify the notation, I will use $\omega = 2 \pi /T$. We will need to know how to evaluate the single (simple) integral for integral $N$:
 \begin{equation}\label{eq:keyortho}
   I_N = \int_0^T e^{i N \omega t}\dd{t} =
   \begin{cases}
@@ -147,29 +150,31 @@ To illustrate an (allegedly) easier approach that uses complex exponentials, I w
 \end{equation}
 That is, unless $N = 0$, the integral vanishes, since we integrate over an integral number of complete periods, so the numerator is the same at the beginning and end of the integration. However, if $N = 0$, the exponential is just 1, so we get an integral equal to the range of integration.
 
-Then [Eq. (%s)](#eq:thisone) is
-\begin{align}
+Then [Eq. (%s)](#eq:coscos) is
+\begin{align*}
   \int_0^T \cos(m\omega t) \cos(n\omega t)\dd{t}
   &= \int_0^T \left(\frac{e^{im\omega t} + e^{-im\omega t}}{2} \right) \,
    \left( \frac{e^{in\omega t} + e^{-in\omega t}}{2}\right) \dd{t} \\
   &= \frac14 \int_0^T \bigg(
     e^{i(m+n)\omega t} + e^{i(m-n)\omega t} + e^{-i(m-n)\omega t} + e^{-i(m+n)\omega t} \bigg) \dd{t}
-\end{align}
+\end{align*}
 By [Eq. (%s)](#eq:keyortho), the only integrals that are nonzero have $m\pm n = 0$.
 There are three cases. If $m = n = 0$, then all four terms yield $T/4$ and the integral evaluates to $T$. If, however, $m = n \ne 0$, then only two terms yield $T/4$, so the integral evaluates to $T/2$. Finally, if $m \ne n$, then all the terms vanish and the integral evaluates to 0.
 
 ### General Strategy
 
-The strategy for determining the coefficients $a_n$ and $b_n$ in [Eq. (%s)](#eq:fourierseries) is now clear. To deduce $b_m$, multiply [Eq. %s](#eq:fourierseries) by $\sin(m 2 \pi t/T)$ and integrate over a full period. The only term that survives on the right-hand side has coefficient $b_m$. Therefore,
+The strategy for determining the coefficients $a_n$ and $b_n$ in [Eq. (%s)](#eq:fourierseries) is now clear. To deduce $b_m$, multiply [Eq. (%s)](#eq:fourierseries) by $\sin(m 2 \pi t/T)$ and integrate over a full period. The only term that survives on the right-hand side has coefficient $b_m$. Therefore,
 \begin{equation}\label{eq:bn}
     b_m = \frac{2}{T} \int_0^T \sin\left(\frac{m 2 \pi t}{T}\right) f(t) \; dt
 \end{equation}
 
 By similar reasoning, we get that
-\begin{align}
-  a_0 &= \frac{1}{T} \int_0^T f(t) \; dt  \label{eq:a0} \\
-  a_m &= \frac{2}{T} \int_0^T \cos \left(\frac{m 2 \pi t}{T}\right) f(t) \; dt \qquad m > 0 \label{eq:an}
-\end{align}
+\begin{equation}
+  a_0 = \frac{1}{T} \int_0^T f(t) \; dt  \label{eq:a0} 
+\end{equation}
+\begin{equation}
+  a_m = \frac{2}{T} \int_0^T \cos \left(\frac{m 2 \pi t}{T}\right) f(t) \; dt \qquad m > 0 \label{eq:an}
+\end{equation}
 
 ## Example: the Fourier Series for a Square Wave
 
@@ -185,12 +190,12 @@ and periodic with period $T$.
 Consider first the cosine terms given by [Eqs. (%s)](#eq:a0) and [(%s)](#eq:an). All of them are even functions on this interval, $f(-t) = f(t)$,
 whereas $f(t)$ is odd, $f(-t) = -f(t)$. Their product, therefore, is odd and integrates to zero. Hence, $a_n = 0$ by symmetry for all $n$.
 
-What about for the sine terms? All of them are odd, so we can't use the same symmetry argument to get rid of them. However, the product of two odd functions is an even function, and so it will suffice to double the value of the integral of [Eq. %s](#eq:bn) over the range $0 \le t \le T/2$ to solve for $b_n$:
-\begin{align}
+What about for the sine terms? All of them are odd, so we can't use the same symmetry argument to get rid of them. However, the product of two odd functions is an even function, and so it will suffice to double the value of the integral of [Eq. (%s)](#eq:bn) over the range $0 \le t \le T/2$ to solve for $b_n$:
+\begin{align*}
   b_n &= 2 \times \frac{2}{T} \int_0^{T/2} \sin\left(\frac{2\pi n t}{T}\right)\;dt  \\
   &= \frac{4}{T} \; \left. -\frac{T}{2\pi n} \cos\left(\frac{2\pi n t}{T}\right)\;dt \right|_0^{T/2}  \\
     &= \frac{2}{n\pi} \left[1 - \cos(n\pi)\right] 
-\end{align}
+\end{align*}
 When $n$ is even, this expression vanishes; when $n$ is odd, it equals 2. So, we have determined that
 \begin{equation*}
     \boxed{
@@ -217,16 +222,16 @@ ax.legend();
 
 :::{figure} figs/square.webp
 :width: 500px
-:label: Fig3
+:label: general-gibbs-peak
 
-The Fourier series representation of the square wave defined in Eq. \eqref{eq:square} for terms through the given order $n$. Increasing numbers of terms allow the series to approach ever more closely the constant value 1 for $0 < t < \frac{T}{2}$, but there appears to be a persistent overshoot at the discontinuities, which is called the [Gibbs phenomenon](./FO-Gibbs.md). 
+The Fourier series representation of the square wave defined in [Eq. (%s)](#eq:square) for terms through the given order $n$. Increasing numbers of terms allow the series to approach ever more closely the constant value 1 for $0 < t < \frac{T}{2}$, but there appears to be a persistent overshoot at the discontinuities, which is called the [Gibbs phenomenon](./FO-Gibbs.md). 
 :::
 
 Stopping after just two terms ($n=3$) does not make a very convincing representation of the square wave, but as we add more and more terms, it does indeed appear that the Fourier series is at least trying to converge to $f(t)$, at least away from its points of discontinuity. Let’s home in on the region around $t = 0$.
 
 :::{figure} figs/square-near-zero.webp
 :width: 500px
-:label: Fig4
+:label: gibbs-peak
 
 At the point of discontinuity at $t = 0$, the series is clearly converging to the midpoint between the limit values on either side. As the number of terms increases, the transition from $-1$ to $1$ grows narrower, but the **Gibbs** overshoot phenomenon persists. See [this page](./FO-Gibbs.md) for more on the Gibbs phenomon.
 :::
@@ -243,15 +248,15 @@ Now the coefficients fall off like $1/n^2$, much faster than for the square wave
 
 :::{figure} figs/triangle.webp
 :width: 500px
-:label: Fig5
+:label: sawtooth-wave
 
 Truncated Fourier series approximation to
-a sawtooth wave. Comparing the rate of convergence to the discontinuous square wave, it clearly takes many fewer terms for the Fourier series to converge to this continuous function that lacks a continuous first derivative. The coefficients 
+a sawtooth wave. Comparing the rate of convergence to the discontinuous square wave, it clearly takes many fewer terms for the Fourier series to converge to this continuous function that lacks a continuous first derivative. The coefficients
 :::
 
 :::{figure} figs/triangle-zero.webp
 :width: 500px
-:label: Fig6
+:label: triangle-zero
 
 Near a point of discontinuity in the first derivative, the rate of convergence is slower, although still significantly faster than in the first example.
 :::
@@ -273,26 +278,26 @@ Now form the quantity
   u_1^* u_2 - u_1^* \lambda_2 u_2 = (\lambda_1^* - \lambda_2) u_1^* u_2
 \end{equation}
 and integrate from $a$ to $b$:
-\begin{align}
+\begin{align*}
   \int_a^b  [(u_1^{\prime\prime})^* u_2 - (u_1)^* u_2^{\prime\prime} ] dx &= (\lambda_1^* - \lambda_2) \int_a^b u_1^* u_2 \dd{x}   \\
   \left[ (u_1^{\prime})^{*} u_2 - u_1^* u_2^\prime \right]_a^b -
-  \int_a^b \left[ (u_1^{\prime})^{*} u_2^{\prime} - (u_1^{\prime})^{\*} u_2^{\prime}\right] \dd{x} &=
+  \int_a^b \left[ (u_1^{\prime})^{*} u_2^{\prime} - (u_1^{\prime})^{*} u_2^{\prime}\right] \dd{x} &=
   (\lambda_1^* - \lambda_2) \int_a^b u_1^* u_2 \dd{x}  \\
   \left[ u_1^{\prime *} u_2 - u_1^* u_2^\prime \right]_a^b  &=
   (\lambda_1^* - \lambda_2) \int_a^b u_1^* u_2 \dd{x}
-\end{align}
+\end{align*}
 
 The term on the left is called the **bilinear concomitant**. If we use the boundary condition $u(a) = 0$ or $u'(a) = 0$, and similarly at $x = b$, then the bilinear concomitant vanishes. Another way to make it vanish is with **periodic boundary conditions**, in which $u(a) = u(b)$ and $u'(a) = u'(b)$.
 
 Let us suppose that we do indeed impose such boundary conditions that make the bilinear concomitant vanish. If $u_2(x) = u_1(x)$, then we get
 \begin{equation}\label{eq:BC0}
-  0 = (\lambda_1^\* - \lambda_1) \int_a^b |u_1(x)|^2 \, dx
+  0 = (\lambda_1^* - \lambda_1) \int_a^b |u_1(x)|^2 \, dx
 \end{equation}
 Unless $u_1(x) = 0$, the integral is positive definite, which implies that $\lambda_1$ must be real.
 
 Now let $\lambda_1$ differ from $\lambda_2$. Then
 \begin{equation}\label{eq:orthogonal}
-  0 = (\lambda_1^* - \lambda_2) \int_a^b u_1^\* u_2 \, dx = (\lambda_1^* - \lambda_2) \langle u_1, u_2 \rangle
+  0 = (\lambda_1^* - \lambda_2) \int_a^b u_1^* u_2 \, dx = (\lambda_1^* - \lambda_2) \langle u_1, u_2 \rangle
 \end{equation}
 Since, by assumption, the eigenvalues differ, the integral (inner product) must vanish. That is,
 **the eigenfunctions corresponding to different eigenvalues are orthogonal**, in the sense defined by [Eq. (%s)](#eq:orthogonal).
@@ -315,11 +320,11 @@ Using the orthogonality of the functions defined in [Eq. (%s)](#eq:exa), you can
   f(x) = \sum_{n = 0}^\infty \frac{32}{\pi^3 (1+2n)^3} \sin\left[\left(n+\frac12\right)\frac{\pi x}{L}\right]
 \end{equation}
 
-As is apparent in [Fig. %s](./FO-parabola), the series converges extremely rapidly, since the basis function with $n = 0$ is a pretty close approximation to the parabola.
+As is apparent in [Figure %s](#fo-parabola), the series converges extremely rapidly, since the basis function with $n = 0$ is a pretty close approximation to the parabola.
 
 :::{figure} figs/FO-parabola.webp
 :width: 400px
-:label: Fig7
+:label: fo-parabola
 
 Convergence of the Fourier series representation of the parabolic function defined in [Eq. (%s)](#eq:fx). The top panel shows the true function and the Fourier approximation that uses only the terms with $n=0$ and $n=1.$ The bottom panel shows the difference between the truncated series and the true function for different points of truncation.
 :::
@@ -329,17 +334,17 @@ The convergence of the previous example seems a bit too good. What happens if we
   g(x) = \frac{4}{L^2} x (L-x) = \sum_{n=0}^\infty \frac{16 - 8 \pi (n+\frac12) (-1)^n}{[\pi(n+\frac12)]^3}
   \sin\left[\pi \left(n+\frac12 \right)\frac{x}{L}\right]
 \end{equation}
-which is illustrated in [Fig. %s](./Fig8).
+which is illustrated in [Figure %s](#awkward-parabola).
 
 :::{figure} figs/FO-awkward.webp
 :width: 400px
-:label: Fig8
+:label: awkward-parabola
 
 Convergence of the Fourier series using basis functions to represent a parabola that is symmetric in the interval $[0, L]$. The percentage shown in the legend is the value of $\sqrt{ \langle f-s_n, f-s_n\rangle }$.
 :::
 
 :::{figure} figs/FO-awk.webp
-:label: Fig9
+:label: awkward-parabola-convergence
 
 Same as above, but showing versions of the series through increasing number of terms. The series converges more slowly than the parabola that agrees with the boundary conditions. Note the additional power of $n$ in the numerator.
 :::
@@ -365,12 +370,12 @@ which is precisely parallel to using an orthonormal basis of $\mathbb{R}^n$ via
 \end{equation}
 
 Compute
-\begin{align}
-  \int_a^b |f(x)|^2 \dd{x} &= \int_a^b \dd{x} \left[ \sum_m a_m u_m(x) \right]^\*
+\begin{align*}
+  \int_a^b |f(x)|^2 \dd{x} &= \int_a^b \dd{x} \left[ \sum_m a_m u_m(x) \right]^*
   \left[ \sum_n a_n u_n(x) \right]  \\
   \ev{f,f} &= \sum_{m,n} a_m^* a_n \ev{u_m, u_n} = \sum_n |a_n|^2 \ev{u_n, u_n}  \\
   \ev{f,f} &= \sum_n |a_n|^2 \label{eq:Prseval}
-\end{align}
+\end{align*}
 The last line, \eqref{eq:Prseval}, is **Parseval's identity**. As a mathematical result, it is akin to the **Pythagorean theorem**; we add up the squares of the components of a vector and we get its magnitude squared. But, it also has an important physical interpretation. The energy in an oscillatory function (a wave) is proportional to its amplitude squared. The coefficients $|a_n|^2$ represent the energy in each basis function.
 
 ## Summary

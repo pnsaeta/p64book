@@ -1,7 +1,5 @@
 # Basics of NumPy
 
-[Back to Linear Algebra](./LA-LinearAlgebra.md)
-
 NumPy ("num-pie") is a Python library of optimized routines for computing with arrays. Compared to writing loops over nested lists, as in normal Python syntax, operating with NumPy routines on NumPy arrays greatly accelerates operations and uses more readable syntax.
 
 The standard way to access the routines of NumPy in a Python program is with an import statement of the form
@@ -188,8 +186,8 @@ You can also sort over other axes.
 
 ## Sums and products
 
-+ `sum(x)` computes the sum of all elements, but you can also use `axis=` to adjust what is summed
-+ `product(x)` multiplies all elements
-+ `cumsum(x)` (cumulative sum) returns an array in which the nth value is the sum of all entries up to and including the nth value
-+ `cumprod(x)` (cumulative product) like `cumsum` but multiplies all prior elements together
-+ `nansum(x)` compute the sum of all values in `x` that are not NaNs (not a numbers)
++ `np.sum(x)` computes the sum of all elements, but you can also use `axis=` to adjust what is summed
++ `np.product(x)` multiplies all elements
++ `np.cumsum(x)` (cumulative sum) returns an array in which the nth value is the sum of all entries up to and including the nth value
++ `np.cumprod(x)` (cumulative product) like `cumsum` but multiplies all prior elements together
++ `np.nansum(x)` compute the sum of all values in `x` that are not NaNs (not a numbers)

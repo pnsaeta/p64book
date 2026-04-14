@@ -35,11 +35,11 @@ that $\mat{A}\cdot\vb{x}_1 = \begin{pmatrix}1 & 0 & 0\end{pmatrix}^{\rm
 for $x_1, x_2, x_3$ [and similar sets of equations to determine $\vb{x}_2$
  and $\vb{x}_3$, corresponding respectively to right-hand sides $\begin{pmatrix}0 & 1 & 0\end{pmatrix}^{\mathrm{T}}$ and $\begin{pmatrix}0 & 0 & 1\end{pmatrix}^{\mathrm{T}}$]. Written out longhand, this means solving the set of equations
 
-\begin{align}
+\begin{align*}
   x_1 + 2 x_2 - 3 x_3 &= 1 \\
   2x_1 - x_2 + 4x_3 &= 0 \\
   -2 x_1 + x_2 + 3x_3 &= 0
-\end{align}
+\end{align*}
 We can clearly multiply each of these equations by any nonzero constant without
 affecting the solution. Similarly, we can also add multiples of one row to
 another without affecting the solution. These two facts justify the procedure of
@@ -376,7 +376,7 @@ array([[ 1.        , -0.4       ,  0.57142857],
 
 ### Finishing up
 
-Let's now return to Eq. \eqref{eq:halfway} to finish computing the inverse.
+Let's now return to [Eq. (%s)](#eq:halfway) to finish computing the inverse.
 Multiply the second row by $2/5$ (and the final row by $1/7$):
 \begin{equation*}
 \left( \begin{array}{ccc|ccc}

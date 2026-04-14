@@ -7,10 +7,10 @@ The Bernoulli numbers $B_n$ arise in many computational physics problems; they m
     \frac{t}{e^t-1} = \sum_{n=0}^\infty \frac{B_n t^n}{n!}
 \end{equation*}
 One way to work out the first few Bernoulli numbers is to multiply both sides by $(e^t-1)/t$ to get
-\begin{align}
+\begin{align*}
   1 &= t^{-1} \left(e^t - 1\right) \left(B_0 + B_1 t + \frac{B_2 t^2}{2!} + \cdots\right)  \\
   1 &= \left(1 + \frac{t}{2!} + \frac{t^2}{3!} + \cdots\right)\left(B_0 + B_1 t + \frac{B_2 t^2}{2!} + \cdots\right) 
-\end{align}
+\end{align*}
 The only term on the right that has $t^0$ in it is $B_0$, so we deduce that $B_0 = 1$.
 There are two terms that involve $t^1$, which gives
 \begin{equation*}

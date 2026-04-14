@@ -72,16 +72,14 @@ in the Jupyter **Help** menu.
 
 ## Code
 
-The first step in a new notebook is typically a cell that loads the modules you need and contains a *magic command* to specify how to render graphics.
- containing a magic command that
-allows graphs to appear in output cells of the notebook. Magic lines start with
+The first step in a new notebook is typically a cell that loads the modules you need and contains a *magic command* to specify how to render graphics. Magic lines start with
 a % (and you can’t put a comment after them the way you can in Python). To
 execute the commands in a cell, make sure the cell is selected and press
 **shift-enter** or **shift-return**. Or, if you are a mouse person, click the
 triangle symbol at the top of the page.
 
 ~~~~ python
-# the following line is for jupyterlab
+# the following line is for jupyterlab assuming you have pip installed ipympl
 %matplotlib widget
 # if you use jupyter notebook, replace "widget" with "notebook"
 import numpy as np               # np is the standard abbreviation for numpy
@@ -118,15 +116,15 @@ Some explanations:
 - `ax.set_xlabel` and `ax.set_ylabel` take a string. The string can contain
   LaTeX commands (see below).
 - `ax.legend();` says to show a legend of the traces on the plot, letting
-  matplotlib decide the best location for it. The semicolon suppresses the
+  `matplotlib` decide the best location for it. The semicolon suppresses the
   output of this command. (You can remove it and run the command again to see
   what gets returned.)
 
-See [Introduction to Matplotlib](./SW-Matplotlib.md) for some basics on using Matplotlib to generate plots.
+See [Introduction to Matplotlib](./SW-Matplotlib.md) for some basics on using `matplotlib` to generate plots.
 
 ## Troubleshooting
 
-For Jupyter Lab to work with matplotlib, you need to have a few extensions installed. If plotting or animations aren't working for you, you may have out-of-date versions of Python and/or the necessary modules.
+For Jupyter Lab to work with `matplotlib`, you need to have a few extensions installed. If plotting or animations aren't working for you, you may have out-of-date versions of Python and/or the necessary modules.
 
 From a terminal, type
 
@@ -145,7 +143,7 @@ JupyterLab v4.3.4
 ~~~~
 
 This command gives the version of the JupyterLab software and the status of all installed and enabled extensions.
-I have found that I need both **\@jupyter-widgets/jupyterlab-manager** and **jupyter-matplotlib** installed and enabled. See below for instructions on installing and updating them right from within Jupyter Lab.
+I have found that I need both `@jupyter-widgets/jupyterlab-manager` and `jupyter-matplotlib` installed and enabled. See below for instructions on installing and updating them right from within Jupyter Lab.
 
 Notice that my installation is in the `/opt/homebrew` directory structure, since I installed it with homebrew. If your installation is from anaconda, which you can tell by looking at the directory path of the files listed in the output you see from the `jupyter labextension list` command, then please try
 

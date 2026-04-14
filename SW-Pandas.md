@@ -9,7 +9,7 @@ explore it, we need to import this module.
 
 If you enter `import pandas as pd` in a cell in a Jupyter notebook and Python
 doesn’t complain, pandas is already installed. If not, installing is easy. If you
-are running jupyter notebook having installed with `pip`, enter
+are running jupyterlab having installed with `pip`, (after activating your virtual environment) enter
 
 ~~~~ shell
 pip install pandas
@@ -33,7 +33,7 @@ nifty = [0., np.euler_gamma, np.sqrt(np.pi)/2, 1., np.sqrt(np.pi), 2.0, np.e, np
 df = pd.DataFrame(dict(Fibonacci=fibo, Prime=prime, Nifty=nifty))
 ~~~~
 
-If we ask Jupyter to display the DataFrame by submitting df, this is what we
+If we ask Jupyter to display the DataFrame by submitting `df`, this is what we
 get:
 
 :::{figure} figs/pandas-out.webp

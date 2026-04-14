@@ -76,16 +76,16 @@ So, let's now sweat the details by first calculating the residue of $\cot\pi z/z
 \end{equation*}
 around the contour abcda.
 
-By symmetry, all the poles on the negative real axis duplicate those enclosed in [Figure %s]().&nbsp;2, so maybe we could consider the contour shown in Fig.&nbsp;3.
+By symmetry, all the poles on the negative real axis duplicate those enclosed in [Figure %s](#zeta-contour1), so maybe we could consider the contour shown in [Figure %s](#zeta-contour2).
 
 :::{figure} figs/zeta2.webp
 :width: 400px
-:label: Fig3
+:label: zeta-contour2
 
 A possible closed contour that might yield twice $\zeta(2)$.
 :::
 
-I know it looks crazy, but stay with me a moment. Let's say for the sake of argument that the infinitesimal segment from d to a contributes nothing to the integral. If we could show that the contributions from the giant semicircles also vanish, then integrating around the contour in Fig.&nbsp;3 should yield $2 \zeta(2)$.
+I know it looks crazy, but stay with me a moment. Let's say for the sake of argument that the infinitesimal segment from d to a contributes nothing to the integral. If we could show that the contributions from the giant semicircles also vanish, then integrating around the contour in [Figure %s](#zeta-contour2) should yield $2 \zeta(2)$.
 
 Along the semicircles, $z = R e^{i\theta}$, so $\dd{z} = i R e^{i\theta} \dd{\theta}$. Let's think about the UHP first. That integral is
 \begin{equation*}
@@ -97,7 +97,7 @@ Along the semicircles, $z = R e^{i\theta}$, so $\dd{z} = i R e^{i\theta} \dd{\th
      e^{-i\theta} \dd{\theta}
 \end{equation*}
 In the upper half-plane, $\sin\theta \ge 0$, so the second exponential in both numerator and denominator blow up in exactly the same way, while the first exponential goes strongly to zero. Multiplying numerator and denominator by $e^{i\pi R(\cos\theta + i\sin\theta)}$ gives
-\begin{align}
+\begin{align*}
    I_{\rm UHP} &= \frac{1}{2 i R} \int_0^\pi
     \frac{1 + e^{i 2\pi R(\cos\theta + i \sin\theta)}}
     {1 - e^{i 2\pi R(\cos\theta + i\sin\theta)}} e^{i\theta}\dd{\theta}   \\
@@ -106,27 +106,26 @@ In the upper half-plane, $\sin\theta \ge 0$, so the second exponential in both n
     {1 - e^{-2\pi R \sin\theta} e^{i 2\pi R \cos\theta}} e^{i\theta}\dd{\theta}  \\
     &= \frac{1}{2 i R} \int_0^\pi e^{i\theta}\dd{\theta}  \\
     &= \frac{1}{2 i R} \frac{e^{i\pi} - e^0}{i} = \frac{1}{R}
-\end{align}
+\end{align*}
 Clearly, in the limit as $R \to \infty$, $I_{\rm UHP} \to 0$.
-The same argument applies to the semicircle in the lower half-plane. Therefore, the integral around the contour of Fig.&nbsp;3 should yield $2\zeta(2)$.
+The same argument applies to the semicircle in the lower half-plane. Therefore, the integral around the contour of [Figure %s](#zeta-contour2) should yield $2\zeta(2)$.
 
 :::{figure} figs/zeta3.webp
 :width: 400px
-:label: Fig4
+:label: zeta-contour3
 
-Shrinking the contour from Figure&nbsp;3 down to a tiny circle surrounding the pole at the origin.
+Shrinking the contour from [Figure %s](#zeta-contour2) down to a tiny circle surrounding the pole at the origin.
 :::
 
-We can now shrink the contour down to the tiny circle around the origin shown in Fig.&nbsp;4, since the integrand is well-behaved throughout the region away from the real axis. Notice, however, that we are going around the pole at the origin in the negative direction, so
+We can now shrink the contour down to the tiny circle around the origin shown in [Figure %s](#zeta-contour3), since the integrand is well-behaved throughout the region away from the real axis. Notice, however, that we are going around the pole at the origin in the negative direction, so
 \begin{equation*}
     2\zeta(2) = - 2\pi i a_{-1}(z = 0)
 \end{equation*}
 All we have to do is evaluate the residue of $\frac{1}{2\pi i} \pi\cot \pi z / z^2$ at $z = 0$. We can do this using series expansions:
-\begin{align}
+\begin{align*}
   \frac{1}{2\pi i} \pi \frac{\cot \pi z}{z^2} &=
   -\frac{i}{2z^2} \frac{1 - \pi^2 z^2 / 2! + \cdots}
   {\pi z - (\pi z)^3/3! + \cdots}
-    
     \\
     &= - \frac{i}{2 \pi z^3}
     \frac{1 - \pi^2 z^2 / 2! + \cdots}
@@ -136,7 +135,7 @@ All we have to do is evaluate the residue of $\frac{1}{2\pi i} \pi\cot \pi z / z
   \left[1 + \frac{\pi^2 z^2}{3!} - \cdots \right] 
   \\
   &= - \frac{i}{2\pi z^3} \left[ 1 - \frac{\pi^2 z^2}{3} + \cdots \right]
-\end{align}
+\end{align*}
 Hence, the residue is $a_{-1} = i \pi / 6$ and
 \begin{equation*}
     2 \zeta(2) = - 2 \pi i \left(\frac{i \pi}{6} \right)

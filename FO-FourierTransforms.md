@@ -17,7 +17,7 @@ A **Fourier transform** is similar in some respects, but has a more symmetric st
 \end{equation}
 I say "may be" because different authors use different conventions on how to distribute the factor of $1/2\pi$ between the two expressions. For example, it is common in quantum mechanics to symmetrize by putting a factor of $1/\sqrt{2\pi}$ in front of each integral.
 
-Before attempting to justify these two expressions, let's play around a bit. Suppose, for instance, that $f(t) = \cos(\Omega t)$, a cosine wave at angular frequency $\Omega$. If we substitute into [Eq. %s](#eq:FT2), we get
+Before attempting to justify these two expressions, let's play around a bit. Suppose, for instance, that $f(t) = \cos(\Omega t)$, a cosine wave at angular frequency $\Omega$. If we substitute into [Eq. (%s)](#eq:FT2), we get
 \begin{equation*}
     \cos\Omega t = \frac{e^{i\Omega t} + e^{-i\Omega t}}{2}
     = \frac{1}{2\pi} \int_{-\infty}^{\infty}
@@ -97,7 +97,7 @@ It clearly vanishes strongly enough as $|t|$ grows large, so we should have no p
     = \int_{-\tau}^\tau e^{i\omega t}\dd{t} = \frac{e^{i\omega\tau} - e^{-i\omega\tau}}{i\omega} =
     \frac{2 \sin \omega \tau}{\omega}
 \end{equation}
-This function is shown in [Figure %s](sinc).
+This function is shown in [Figure %s](#sinc).
 
 :::{figure} figs/sinc.webp
 :width: 400px
@@ -128,7 +128,7 @@ Cauchy worried about this issue and defined the **Cauchy principal value** of th
 \end{equation}
 That is, we integrate just short of the pole on the negative side, and pick up just after the pole on the positive side. In view of the fact that the integrand looks odd in the neighborhood of the origin, we might expect the explosion to cancel by symmetry.
 
-We can evaluate this integral via contour integration if we can identify a path that allows us to close the contour without changing the value of the integral. As before, let us consider a semicircle at radius $R$ in the upper half-plane (UHP), as illustrated in [Figure %s](avoidance). Along that path, $\omega = R e^{i \phi}$, so the contribution to the contour integral would be
+We can evaluate this integral via contour integration if we can identify a path that allows us to close the contour without changing the value of the integral. As before, let us consider a semicircle at radius $R$ in the upper half-plane (UHP), as illustrated in [Figure %s](#avoidance). Along that path, $\omega = R e^{i \phi}$, so the contribution to the contour integral would be
 \begin{equation*}
     h_{\text{semicircle}} = \int_0^\pi \frac{e^{-i T R(\cos\phi + i\sin\phi)}}{Re^{i\phi}} \; R i e^{i\phi}\dd{\phi}
     = \int_0^\pi e^{TR\sin\phi} e^{-iTR\cos\phi} i\dd{\phi}
@@ -143,7 +143,7 @@ The pole at the origin lies directly on the contour. We consider distorting the 
 :::
 
 To avoid ploughing through the pole at the origin, we have to make a slight detour around $\omega = 0$.
-Let us suppose for the moment that $T$ is negative (we'll worry about positive $T$ momentarily). When $T < 0$, we can close the contour in the upper half-plane, as we have argued above. So, we contemplate a slightly distorted contour, as illustrated in [Figure %s](avoidance), in which we make a slight detour to avoid the pole at the origin. In making this detour, we have indeed altered the value of the integral, but we can readily compute by how much. Along the tiny semicircle at radius $\epsilon$, $\omega = \epsilon e^{i\phi}$ and the path integral from $\phi=\pi$ to $\phi=0$ evaluates to
+Let us suppose for the moment that $T$ is negative (we'll worry about positive $T$ momentarily). When $T < 0$, we can close the contour in the upper half-plane, as we have argued above. So, we contemplate a slightly distorted contour, as illustrated in [Figure %s](#avoidance), in which we make a slight detour to avoid the pole at the origin. In making this detour, we have indeed altered the value of the integral, but we can readily compute by how much. Along the tiny semicircle at radius $\epsilon$, $\omega = \epsilon e^{i\phi}$ and the path integral from $\phi=\pi$ to $\phi=0$ evaluates to
 \begin{equation}\label{eq:detour}
   \int \frac{e^{-i\omega T}}{\omega} \dd{\omega} = \int_\pi^0 \frac{e^{-i\omega T}}{\epsilon e^{i\phi}} i\epsilon e^{i\phi}\dd{\phi} = -\int_0^\pi e^{-i \epsilon T(\cos\phi + i\sin\phi)} i \dd{\phi}
 \end{equation}
@@ -173,14 +173,14 @@ This function does indeed give back the original unit step function, $f(t)$.
 ## A Gaussian
 
 Most Fourier transforms in frequency don't look much like the temporal function from which they are computed. An exception is a gaussian, $f(t) = \exp(-t^2/\tau^2)$ as we can readily work out from the general expression for Gaussian integrals,
-\begin{equation}\label{eq:gaussian}
+\begin{equation}\label{eq:ftgaussian}
   \int_{-\infty}^\infty e^{-\alpha x^2 - \beta x - \gamma} \dd{x} = \sqrt{\frac{\pi}{\alpha}} e^{\beta^2/4\alpha - \gamma}
 \end{equation}
-as we derived in class. The Fourier transform of [Eq. (%s)](#eq:gaussian) is
+as we derived in class. The Fourier transform of [Eq. (%s)](#eq:ftgaussian) is
 \begin{equation}\label{eq:ftg}
   \tilde{f}(\omega) = \int_{-\infty}^{\infty} e^{i\omega t} e^{-t^2/\tau^2}\dd{t}
 \end{equation}
-which means that $\alpha = 1/\tau^2$ and $\beta = -i\omega$. Using these values in [Eq. (%s)](#eq:gaussian), we get
+which means that $\alpha = 1/\tau^2$ and $\beta = -i\omega$. Using these values in [Eq. (%s)](#eq:ftgaussian), we get
 \begin{equation}\label{eq:ftga}
   \tilde{f}(\omega) = \tau\sqrt{\pi} e^{-\omega^2 \tau^2/4}
 \end{equation}
@@ -203,22 +203,22 @@ The **convolution** of functions $f(t)$ and $g(t)$ is defined by
 \begin{equation}\label{eq:convolution}
    (f * g)(t) = \int_{-\infty}^{\infty} g(t') f(t - t') \dd{t'}
 \end{equation}
-and represents how one signal gets smeared out by a finite-width response function. Figure&nbsp;3 illustrates how a Gaussian response function affects an asymmetric triangular pulse.
+and represents how one signal gets smeared out by a finite-width response function. [Figure %s](#convo1) illustrates how a Gaussian response function affects an asymmetric triangular pulse.
 
 :::{figure} figs/convo1.webp
 :width: 400px
-:label: Fig3
+:label: convo1
 
 If the red signal is sampled with an instrument that responds as illustrated in blue, the result is the convolution shown in green.
 :::
 
 The convolution of two functions has a particularly straightforward representation in terms of their Fourier transforms. Given
-\begin{align}
+\begin{align*}
   \tilde{f}(\omega) &= \int_{-\infty}^\infty f(t) e^{i\omega t} \dd{t}   \\
   \tilde{g}(\omega) &= \int_{-\infty}^\infty g(t) e^{i\omega t} \dd{t}  
-\end{align}
+\end{align*}
 then
-\begin{align}
+\begin{align*}
   (f*g)(t) &= \int_{-\infty}^{\infty} \dd{t'} g(t') f(t-t') 
   \\
   &= \int_{-\infty}^{\infty}\dd{t'}
@@ -229,7 +229,7 @@ then
   \frac{1}{2\pi} \int_{-\infty}^{\infty} \dd{t'}
    e^{i (\Omega - \omega) t'}  \\
   &= \frac{1}{2\pi} \int_{-\infty}^{\infty} \dd{\omega} \tilde{f}(\omega) \tilde{g}(\omega) e^{-i\omega t}
-\end{align}
+\end{align*}
 That is, **the Fourier transform of the convolution is the product of the Fourier transforms**. This result is known as the **convolution theorem**.
 
 ## Correlation

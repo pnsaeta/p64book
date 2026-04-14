@@ -158,10 +158,10 @@ The ones cancel and we're left with
 as we found before. We can find $b_{-1}$ in the same way.
 
 3. In $(z - e^{i\pi/4})(z - e^{3i\pi/4})(z - e^{5i\pi/4})(z - e^{7i\pi/4})$, only one term goes to zero at each pole, so we just need to evaluate the denominators by multiplying together the three other terms:
-\begin{align}
+\begin{align*}
 d_1 = (z - e^{3i\pi/4})(z - e^{5i\pi/4})(z - e^{7i\pi/4}) &\text{ as } z \to e^{i\pi/4} \\
 d_2 = (z - e^{i\pi/4})(z - e^{5i\pi/4})(z - e^{7i\pi/4}) &\text{ as } z \to e^{3i\pi/4}
-\end{align}
+\end{align*}
 
 Each term in the product is of the form $t_{mn} = (e^{i m \pi/4} - e^{i n \pi/4})$ for integer $m$ and $n$. If we factor out $e^{i(m+n)\pi/8}$, we get
 \begin{equation}
@@ -170,12 +170,12 @@ Each term in the product is of the form $t_{mn} = (e^{i m \pi/4} - e^{i n \pi/4}
 \end{equation}
 
 Using this expression to evaluate the denominators, we have
-\begin{align}
+\begin{align*}
 d_1 &= t_{13} t_{15} t_{17} = (-2i)^3 e^{i(18)\pi/8}\sin(\pi/4) \sin(\pi/2) \sin(3\pi/4)
 = 8i e^{i\pi/4} \frac12 = 4i e^{i\pi/4} = 4 e^{i 3\pi/4} \\
 d_2 &= t_{31} t_{35} t_{37} = (-2i)^3 e^{i(22)\pi/8}\sin(-\pi/4) \sin(\pi/4) \sin(\pi/2)
 = 8i e^{i3\pi/4} \times -\frac12 = 4 e^{i\pi/4}
-\end{align}
+\end{align*}
 These values are the reciprocals of the residues we found before.
 
 By the residue theorem, therefore,

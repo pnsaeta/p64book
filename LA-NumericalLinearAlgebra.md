@@ -1,8 +1,5 @@
 # Numerical Linear Algebra with NumPy
 
-- [Back to Linear Algebra](./LA-LinearAlgebra.md)
-- [Introduction to NumPy](./SW-NumPy.md)
-
 ## Matrix Multiplication
 
 NumPy uses the `@` operator to perform matrix multiplication. Given that
@@ -162,17 +159,17 @@ array([[ 1.,  2.,  3.,  4.],
 
 What is this good for? I’ll offer an example from image processing inspired by [this page](https://www.geeksforgeeks.org/machine-learning/singular-value-decomposition-svd/).
 
-As the matrix to analyze via singular value decomposition, we will use the grayscale values of this $522 \times 400$ pixel image of Harvey Seeley Mudd shown in Figure 1.
+As the matrix to analyze via singular value decomposition, we will use the grayscale values of this $522 \times 400$ pixel image of Harvey Seeley Mudd shown in [Figure %s](#harvey-seeley-mudd).
 
 :::{figure} figs/Harvey-Mudd.jpg
 :width: 200px
-:label: Fig1
+:label: harvey-seeley-mudd
 
 Mining engineer and philanthropist Harvey Seeley Mudd.
 :::
 
 The following Python script loads the image, converts it to grayscale, and then performs a singular value decomposition. To generate a compressed rendering using the
-$k$ largest singular values, we use first $k$ columns of $\\mat{U}$, the top-left $k$ rows and columns of $\mat{S}$, and the first $k$ rows of $\mat{V}^{\mathrm{T}}$.
+$k$ largest singular values, we use first $k$ columns of $\mat{U}$, the top-left $k$ rows and columns of $\mat{S}$, and the first $k$ rows of $\mat{V}^{\mathrm{T}}$.
 
 ~~~~ python
 harvey = plt.imread('Harvey-Mudd.jpg') # this is an RGB image
@@ -192,8 +189,8 @@ ax.axis('off')
 
 :::{figure} figs/mudd-5.webp
 :width: 200px
-:label: Fig2
+:label: mudd-5
 
-approximations to the original “matrix” keeping only the $k$ strongest singular values. The final image is the original.
+Approximations to the original “matrix” keeping only the $k$ strongest singular values. The final image is the original.
 :::
 

@@ -25,7 +25,9 @@ x = np.linspace(0, 4, 201) # make an array of 201 equally spaced
 x                          # show the values we just computed
 ~~~~
 
-*Can you explain why we used 201 points, not 200?*
+:::{note} Question
+Can you explain why we used 201 points, not 200?
+:::
 
 Now we need to calculate the corresponding values of $y$. But those values
 depend on the value of $\zeta$, which we haven’t yet specified. Let’s write a
@@ -164,18 +166,19 @@ Now our resonance cup runneth over in style!
 
 How would you summarize the behavior you observe in this plot?
 
-## Quiz
+:::{note} Quiz
 
 Let’s see if you can now apply what we’ve explored so far.
 
 1. Make an array called `hermione` that has 51 equally spaced points between 0 and 1, inclusive.
 2. Make a plot of the square of the values in `hermione`. Use blue dots to plot
    the points by passing **'bo'** to the `plot` function.
+:::
 
 ## Modifying the way a trace is displayed
 
 You can modify the way a trace appears with both positional and keyword
-arguments to the call to =plot(xvals, yvals)=. For a few basic colors, you can
+arguments to the call to `plot(xvals, yvals)`. For a few basic colors, you can
 use the following shortcuts:
 
 :::{table} Basic formatting

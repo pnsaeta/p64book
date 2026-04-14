@@ -9,7 +9,7 @@ You are quite familiar with factorials,
     n! = n \times (n-1) \times \cdot \times 2 \times 1
 \end{equation*}
 with the understanding that $0! = 1$. Euler's $\Gamma$ function generalizes the factorial function to nonintegral values of the argument. It is defined by
-\begin{equation}\label{eq:Gamma}
+\begin{equation}
     \boxed{ \Gamma(n+1) = \int_0^\infty x^n e^{-x} \dd{x} }
 \end{equation}
 where the extra 1 in the argument is courtesy of Legendre.
@@ -58,15 +58,15 @@ Therefore,
 \end{equation*}
 
 > While we're at it, let's note that a more general gaussian integral is
-> \begin{equation}\label{eq:gaussian}
+> \begin{equation}
  \boxed{ \int_{-\infty}^{\infty} e^{-\alpha x^2} \dd{x} = \sqrt{\frac{\pi}{\alpha}} }
 \end{equation}
 
 Getting back to the gamma function, we can now use the recurrence relation of [Eq. (%s)](#eq:recurrence) to deduce that
-\begin{align}
+\begin{align*}
     \Gamma\left(\frac32\right) &= \frac12 \Gamma\left(\frac12\right) = \frac{\sqrt{\pi}}{2}  \\
     \Gamma\left(\frac52\right) &= \frac32 \Gamma\left(\frac32\right) = \frac{3\sqrt{\pi}}{4}
-\end{align}
+\end{align*}
 and in general
 \begin{equation*}
     \Gamma\left(n+\frac12\right) = \frac{2n-1}{2} \times \frac{2n-3}{2} \times \cdots \frac{1}{2} \Gamma\left(\frac12\right)
@@ -145,9 +145,12 @@ The integrand of $\Gamma(x)$, shown here for $n = 6$. It is peaked in the vicini
 
 Actually, it will be smoother if we expand the logarithm of the integrand around the peak, and then exponentiate our series expansion. So, the steps are:
 
+:::{note} Outline
+
 1. Let $ y = \ln(x^n e^{-x}) $ and find where $y$ has a maximum.
 2. Expand $y$ around its maximum in a Taylor series.
 3. Integrate $\exp(\text{our approximate series})$ to get an approximation to $n!$.
+:::
 
 ### Step 1: Find the Maximum
 
@@ -159,15 +162,15 @@ Evidently, the peak at $y' = 0$ occurs when $x = n$, so we will look to expand a
 
 ### Step 2: Expand $y$ in a Taylor Series
 
-\begin{align}
+\begin{align*}
   i &= 2 & \qquad y'' &=  -\frac{n}{x^2} &\qquad y'' (n) &= -\frac{1}{n}  \\
   i &= 3 & \qquad y''' &=  \frac{2! \; n}{x^3} &\qquad y''' (n) &= \frac{2}{n^2}  \\
   i &= 4 & \qquad y^{\text{iv}} &=  -\frac{3! \; n}{x^4} &\qquad y^{\text{iv}} (n) &= -\frac{3!}{n^3}  \\
-  i &= 5 & \qquad y^{\text{v}} &=  \frac{4! \; n}{x^5} &\qquad y^{\text{v}} (n) &= \frac{4!}{n^4} 
-  \end{align}
+  i &= 5 & \qquad y^{\text{v}} &=  \frac{4! \; n}{x^5} &\qquad y^{\text{v}} (n) &= \frac{4!}{n^4}
+  \end{align*}
 
 I think I see the pattern here. So
-\begin{equation}\label{eq:gamma-taylor}
+\begin{equation}
   y = n \ln n - n - \frac{(x-n)^2}{2!\;n} + \frac{2!(x-n)^3}{3!\;n^2} - \frac{3!(x-n)^4}{4!\; n^3}+ \cdots
 \end{equation}
 We can simplify the notation by letting $\xi \equiv x-n$:
@@ -179,12 +182,12 @@ We can simplify the notation by letting $\xi \equiv x-n$:
 ### Step 3: A First Pass
 
 To get our feet wet, let's just include the first term in this series with $\xi$ dependence. Then we have
-\begin{align}
+\begin{align*}
   n! &\approx \int_{-n}^\infty \exp\left[ n\ln n - n - \frac{\xi^2}{2n} \right] \dd{\xi}  
   &= n^n e^{-n} \int_{-n}^\infty e^{-\alpha \xi^2} \dd{\xi} 
-\end{align}
+\end{align*}
 where I have defined $\alpha \equiv 1/2n$. If we could let the lower limit go off to $-\infty$, we would know that the integral was $\sqrt{\pi/\alpha} = \sqrt{2 \pi n}$. Looking at [Figure %s](#gamma-integrand), it might seem like a reasonable approximation; the integrand seems really small there. Our new approximation to $n!$ is
-\begin{equation}\label{eq:nfact2}
+\begin{equation}
   n! \approx \sqrt{2 \pi n} \; n^n e^{-n}
 \end{equation}
 When $n = 6$, this approximation gives 710.1, which is a heck of a lot closer to the true value of 720 than our first approximation.
@@ -217,12 +220,12 @@ So, that hunch seems to be right; by $n = 10$, our approximation that includes t
 
 ### Step 4: Series Corrections
 
-We now need to return to Eq. \eqref{eq:ybetter}. Let
+We now need to return to [Eq. (%s)](#eq:ybetter). Let
 \begin{equation}\label{eq:q}
   q = \frac{\xi^3}{3n^2} - \frac{\xi^4}{4n^3} + \frac{\xi^5}{5n^4} - \frac{\xi^6}{6n^5} + \cdots
 \end{equation}
 Then,
-\begin{equation}\label{eq:nf2}
+\begin{equation}
   n! \approx n^n e^{-n} \int_{-\infty}^{\infty} e^{-\alpha n^2} e^q \dd{\xi}
 \end{equation}
 If we now expand $e^q$ in a Taylor series,
@@ -230,43 +233,42 @@ If we now expand $e^q$ in a Taylor series,
     e^q = 1 + q + \frac{q^2}{2!} + \frac{q^3}{3!} + \cdots
 \end{equation*}
 then we will have terms of the form
-\begin{equation}\label{eq:blah}
+\begin{equation}
   I_{\mu} = \int_{-\infty}^{\infty} e^{-\alpha \xi^2} \xi^{\mu} \dd{\xi}
 \end{equation}
 
 Before sweating the details, note that if $\mu$ is odd, then the integrand is odd and so the integral evaluates to zero. So, we only need to worry about even values of $\mu = 2m$. We can evaluate these by **differentiating under the integral sign**:
-\begin{align}
-  I_{2m} &= \int_{-\infty}^{\infty} \xi^{2m} e^{-\alpha \xi^2} \dd{\xi}
-  = \int_{-\infty}^{\infty} \left( -\pdv{}{\alpha}\right)^m \;e^{-\alpha \xi^2} \dd{\xi}  \\
-  &= \left( -\pdv{}{\alpha}\right)^m \int_{-\infty}^{\infty} e^{-\alpha \xi^2} \dd{\xi} = \left( -\pdv{}{\alpha}\right)^m \sqrt{\frac{\pi}{\alpha}}
-  = \sqrt{\frac{\pi}{\alpha}} \frac{1}{2} \times \frac{3}{2} \times \cdots \times \frac{2m-1}{2} \alpha^{-m}  \\
+\begin{align*}
+  I_{2m} &= \int_{-\infty}^{\infty} \xi^{2m} e^{-\alpha \xi^2} \dd{\xi} \\
+  &= \int_{-\infty}^{\infty} \left( -\pdv{}{\alpha}\right)^m \;e^{-\alpha \xi^2} \dd{\xi}  \\
+  &= \left( -\pdv{}{\alpha}\right)^m \int_{-\infty}^{\infty} e^{-\alpha \xi^2} \dd{\xi} = \left( -\pdv{}{\alpha}\right)^m \sqrt{\frac{\pi}{\alpha}} \\
+  &= \sqrt{\frac{\pi}{\alpha}} \frac{1}{2} \times \frac{3}{2} \times \cdots \times \frac{2m-1}{2} \alpha^{-m}  \\
   &= \sqrt{2 \pi n} \frac{(2m-1)!!}{2^m} (2n)^m = \sqrt{2 \pi n} \; n^m \; (2m-1)!!
-\end{align}
+\end{align*}
 
 So, how do we keep track of which terms are important as we expand the
 exponential of $q$? Keeping in mind that the odd powers of $\xi$ integrate to zero,
 the terms we need from $q$ are all negative:
-\begin{align}
-  \label{eq:qterms}
+\begin{align*}
   q: &\quad -\sqrt{2\pi n} \left[ \frac{1}{4n^{3}} n^{2} (3!!) +
     \frac{1}{6n^{5}} n^{3} (5!!) + \frac{7!! \; n^{4}}{8n^{7}}  + \cdots
        \right]\\
   &\quad -\sqrt{2 \pi n} \left[ \frac{3}{4n} + \frac{5}{2n^{2}} + \frac{105}{8n^{3}} +
     \cdots \right]
-\end{align}
+\end{align*}
 What about the next term, $q^{2}/2$. What are the terms with even powers of $\xi$?
-\begin{align}
+\begin{align*}
  q^{2} & = \frac{\xi^{6}}{(3n^2)^{2}} + \frac{\xi^{8}}{(4n^{3})^{2}} +
          2\frac{\xi^{3}}{3n^{2}} \frac{\xi^{5}}{5n^{4}}  + \cdots \\
        &= \frac{\xi^{6}}{9n^{4}} + \frac{\xi^{8}}{n^{6}} \left( \frac{1}{16} +
          \frac{2}{15} \right)
-\end{align}
+\end{align*}
 On integrating, the first term will yield
-\begin{equation}\label{eq:blah2}
+\begin{equation}
   \frac{1}{2} \sqrt{2 \pi n} \frac{1}{9n^4} n^3 (5!!) =  \sqrt{2\pi n} \frac{5}{6n}
 \end{equation}
 So, noting that $ \frac{5}{6} - \frac{3}{4} = \frac{1}{12} $, through the terms proportional to $1/n$, we get
-\begin{equation}\label{eq:Stirling}
+\begin{equation}
   n! \approx \sqrt{2 \pi n} \, n^n e^{-n} \left(1 + \frac{1}{12n} + \cdots \right)
 \end{equation}
 which is called **Stirling's approximation**. As you can see from the table below, the correction makes the approximation converge extremely well, being off by a mere 32 parts per million at the rather modest value of $n = 10$.
@@ -293,7 +295,7 @@ Perhaps a more insightful way to show the error arising from the various version
 
 :::{figure} figs/Stirling-error.webp
 :width: 500px
-:label: Fig5
+:label: stirling-error
 
 Relative error in the various approximations to the factorial function. The dots represent the true values; the dashed curves are power laws proportional to $1/n$, $1/n^2$, and $1/n^3$ chosen to pass through the points at $n = 30$.
 :::

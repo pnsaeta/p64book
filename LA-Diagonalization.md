@@ -42,10 +42,10 @@ Certain kinds of matrices are guaranteed to be diagonalizable and to have a set 
 + Hermitian (complex self-adjoint) matrices ([see below](./#Hermitian-operators))
 
 Eigenvectors corresponding to different eigenvalues are guaranteed to be orthogonal:
-\begin{align}
+\begin{align*}
   \mat{M}\cdot \vb{x}_1 &= \lambda_1 \vb{x_1} &\qquad \vb{x}_2\cdot\mat{M}\cdot\vb{x}_1 &= \lambda_1 \vb{x}_2 \cdot \vb{x}_1 \\
   \mat{M}\cdot \vb{x}_2 &= \lambda_2 \vb{x_2} &\qquad \vb{x_1}\cdot\mat{M}\cdot\vb{x_2} &= \lambda_2 \vb{x}_1 \cdot \vb{x}_2
-\end{align}
+\end{align*}
 If $\mat{M}$ is a real symmetric matrix, then subtracting the two rows gives
 \begin{equation*}
     \vb{x}_2\cdot\mat{M}\cdot\vb{x}_1 - \vb{x_1}\cdot\mat{M}\cdot\vb{x_2} = (\lambda_1-\lambda_2) \vb{x}_1 \cdot \vb{x_2}
@@ -121,5 +121,3 @@ Therefore, we can express the kinetic energy of the rotating rigid body as
 where $\mat{J}$ represents the **inertia tensor** of the rigid body. Since the contribution to the kinetic energy of each mass point $m_i$ is nonnegative, the symmetric matrix of the inertia tensor is positive definite (despite the impressive number of evident minus signs!).
 
 The structure of the inertia tensor makes it possible to show that we can always find a body-centered coordinate system in which the matrix is diagonal; because it is also positive definite, the eigenvalues along the diagonal must all be nonnegative. The axes of such a coordinate system are called **principal axes**.
-
-Next: [Eigenvalues and Eigenvectors](./LA-Eigenvectors.md)

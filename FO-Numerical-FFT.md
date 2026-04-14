@@ -1,10 +1,12 @@
 # Numerical Fourier Transforms
 
 The Fourier transform takes a function in the time (spatial) domain and transforms it to a representation in the frequency (spatial frequency) domain, as represented by
-\begin{align}
-  \tilde{f}(\omega) &= \int_{-\infty}^\infty f(t) e^{i\omega t} \dd{t}  \label{eq:FT1} \\
-  f(t) &= \frac{1}{2\pi} \int_{-\infty}^\infty  \tilde{f}(\omega) e^{-i\omega t}\dd{\omega} \label{eq:FT2}
-\end{align}
+\begin{equation}
+  \tilde{f}(\omega) = \int_{-\infty}^\infty f(t) e^{i\omega t} \dd{t}  \label{eq:nft1}
+\end{equation}
+\begin{equation}
+  f(t) = \frac{1}{2\pi} \int_{-\infty}^\infty  \tilde{f}(\omega) e^{-i\omega t}\dd{\omega} \label{eq:nft2}
+\end{equation}
 and discussed on [the page on Fourier Transforms](./FO-FourierTransforms.md).
 
 We commonly consider functions of time, which may or may not be periodic, but which may be quasi-periodic, such as the sounds from a musical instrument. After all, they don't go on forever, so they can't be composed of pure tones! Typically, we sample such functions at a fixed sampling rate. For example, suppose we consider the function
@@ -27,7 +29,7 @@ The result of these commands is shown in [Figure %s](#source-wave).
 :width: 400px
 :label: source-wave
 
-A simple periodic function, defined in [Eq. (%s)](#eq:fft1). The dots show the sampled values; the lines are a guide to the eye.
+A simple periodic function, defined in [Eq. (%s)](#eq:nft1). The dots show the sampled values; the lines are a guide to the eye.
 :::
 
 We notice that there is a **fast Fourier transform** routine in **scipy**, so without investing any real thought, let's see what happens when we use it:
@@ -54,7 +56,7 @@ The output of the `fft` command on the input 128-point array plotted in [Figure 
 
 The upper panel of [Figure %s](#raw-fft) shows the real part of the output of the `fft` function; the lower panel the imaginary part. Notice that the real part is just noise. You may also notice that the plot seems to have left-right mirror symmetry.
 
-The lower panel shows the imaginary part of the output of the `fft` function. Most of the entries seem to be zero, but there are two values on the left side of the plot that sink below the zero level. The one at $n = 4$ looks like it has a value of about $-64$; the one at $n = 12$ might have a value of 8 or so. If would appear, therefore, that these two dots represent the two frequencies that are actually present in $f(t)$, as shown in [Eq. (%s)](#eq:fft1).
+The lower panel shows the imaginary part of the output of the `fft` function. Most of the entries seem to be zero, but there are two values on the left side of the plot that sink below the zero level. The one at $n = 4$ looks like it has a value of about $-64$; the one at $n = 12$ might have a value of 8 or so. If would appear, therefore, that these two dots represent the two frequencies that are actually present in $f(t)$, as shown in [Eq. (%s)](#eq:nft1).
 
 According to the [scipy documentation](https://docs.scipy.org/doc/scipy/tutorial/fft.html), the function `fft` computes
 \begin{equation}\label{eq:fft3}
@@ -67,17 +69,17 @@ Using [Eq. (%s)](#eq:fft3), we can compute the elements of the `f[n]` vector:
     f_n = \sin(8\pi n/N) + \frac14 \sin(24\pi n/N)
 \end{equation*}
 so that the real and imaginary parts of the transform are
-\begin{align}
+\begin{align*}
   g_k^{\rm re} &= \sum_{n=0}^{N-1} f_n \cos(2\pi k n/N)  \\
   g_k^{\rm im} &= -\sum_{n=0}^{N-1} f_n \sin(2\pi k n/N) 
-\end{align}
+\end{align*}
 Our source function $f(t)$ is an odd function of $t$, since it is composed of two sine functions. So, the real part of a Fourier transform should vanish and the imaginary part should be nonzero for the two values $k = 4$ and $k = 12$. Since the average value of $\sin^2 \phi$ over a full period is $\frac12$, we should expect that the magnitude at $n=4$ should be $\frac12 N = 64$, which does indeed appear to be the case.
 
 The two conspicuous nonzero imaginary coefficients towards the end of $g$ arise from **aliasing**. Noting that
-\begin{align}
+\begin{align*}
     \sin(2\pi(N-k)n/N) &= \sin(2\pi n)\cos(2\pi nk/N) - \cos(2\pi n)\sin(2\pi nk/N) \\
     &= -\sin(2\pi nk/N)
-\end{align}
+\end{align*}
 we can see that the right half of the transformed array should be the negative mirror image of the left half. The maximum frequency in the transform is $\nu_{\text{max}} = \frac{1}{2 \Delta t}$, where $\Delta t$ is the sampling interval. This frequency is called the **Nyquist frequency**.
 
 Aliasing makes the right half of the output array correspond to negative frequencies; it would be helpful to have a routine that computes an appropriate frequency axis to go with the transform. Numpy's routine is called `fftfreq(N, dt)`, where `N` is the number of points in the source array and `dt` is the **sampling period**. Example:
@@ -119,7 +121,7 @@ Because the order of the data in the transform is still positive frequencies fir
 The same data as in the previous plot, but unwrapped with `freqs = np.roll(freqs, len(freqs) // 2)` and similarly for the transformed data.
 :::
 
-### Inverse transform
+## Inverse transform
 
 We can transform back from $g_k$ to $f_n$ using the inverse Fourier transform (`ifft`), given by
 \begin{equation*}
@@ -138,7 +140,7 @@ plt.subplots_adjust(left=0.15)
 
 :::{figure} figs/fft4.webp
 :width: 400px
-:label: Fig4
+:label: fft-inverse-transform
 
 Inverse transform of $g_k$, which indeed reproduces the original data (to within roundoff error).
 :::
@@ -154,10 +156,10 @@ So how does it work? Let $W = e^{2\pi i / N}$ so that
   g_k = \sum_{n=0}^{N-1} e^{2\pi i n k/N} f_n = \sum_{n=0}^{N-1} W^{nk} f_n
 \end{equation}
 The basis of the algorithm is the Danielson-Lanczos Lemma, which factors [Eq. (%s)](#eq:ffta) into a sum over the even indices and a sum over the odd indices:
-\begin{align}
+\begin{align*}
   g_k &= \sum_{j=0}^{N/2-1} \left[ W^{2kj} f_{2j} + W^{k(2j+1)} f_{2j+1} \right] \\
   &= g_k^{\rm even} + W^k g_k^{\rm odd} 
-\end{align}
+\end{align*}
 Each of these two transforms involves sums over just half of the $N$ elements of the original sum. The lemma can be applied recursively to each of these smaller transforms, each time dividing the number of points in the remaining transform by 2. For a number of initial data points $N$ that is a power of 2, after $\log_2 N $ divisions we are left with a single point. Summing is then trivial.
 
 The following is a poor-man's implementation of the Cooley-Tukey algorithm placed here merely for pedagogic purposes. For real work, avail yourself of more robust routines, including the MIT routine FFTW (fastest Fourier transform in the west), which is a self-optimizing routine to adapt code to the hardware on which you are running it.
@@ -225,14 +227,14 @@ ax.set_ylabel("Signal")
 
 :::{figure} figs/fft5.webp
 :width: 700px
-:label: Fig5
+:label: fft5
 
 Computation of the FFT and the inverse FFT for a sinusoidal input whose period is commensurate with the sampling period. The results suggest that our implementation of the Cooley-Tukey algorithm does indeed produce expected results.
 :::
 
 ## Nyquist frequency
 
-If the data aren't sampled fast enough, the discrete samples will not be able to faithfully represent the underlying signal, as illustrated in [Figure %s](#Fig6). In the illustrated case, the true signal goes through more than a full oscillation during each sampling interval. That full oscillation is lost in sampling this slowly. The **Nyquist theorem** holds that the maximum frequency that can be represented is given by
+If the data aren't sampled fast enough, the discrete samples will not be able to faithfully represent the underlying signal, as illustrated in [Figure %s](#ft-alias). In the illustrated case, the true signal goes through more than a full oscillation during each sampling interval. That full oscillation is lost in sampling this slowly. The **Nyquist theorem** holds that the maximum frequency that can be represented is given by
 \begin{equation}\label{eq:Nyquist}
   \nu_{\rm Nyquist} = \frac{1}{2 \, \tau}
 \end{equation}
@@ -240,7 +242,7 @@ where $\tau$ is the sampling period. In other words, **the Nyquist frequency cor
 
 :::{figure} figs/FT-alias.webp
 :width: 500px
-:label: Fig6
+:label: ft-alias
 
 Illustration of aliasing. The blue curve represents the true source signal, the red dots show the actual samples, and the dashed red curve shows the sine wave we can infer from the discrete samples: it oscillates way more slowly than the true signal.
 :::
@@ -293,7 +295,7 @@ axs[1].set_xlabel(r'$\nu$ (Hz)');
 
 :::{figure} figs/FT-noalias.webp
 :width: 700px
-:label: Fig7
+:label: ft-noalias
 
 A sinusoid going through two periods and sampled 16 times per period (left panel) produces a very clean power spectrum (right panel) in which a single nonzero value at $\nu = 2$ Hz appears, as is to be expected.
 :::
@@ -302,7 +304,7 @@ What happens if we don't quite make it through a full period? I'll modify the ex
 
 :::{figure} figs/FT-alias-ps.webp
 :width: 700px
-:label: Fig8
+:label: ft-alias-ps
 
 Computed power spectra from the sinusoidal input shown in the left panel. When the periodic signal cannot complete an integral number of cycles in the sampling period, there is an implicit discontinuity between the right edge and left edge, resulting in power spreading into nearby frequencies.
 :::
@@ -328,11 +330,11 @@ tw = np.linspace(0, 1, 4096, endpoint=False)
 sw = np.cos(tw * 15.5 * 2 * np.pi)
 ~~~~
 
-which is a pure cosine wave that makes it through a half-integral number of periods (i.e., $15\frac12$). In [Figure %s](#Fig9), the red curve shows power spectrum computed from these data. It has a strong peak at the “right” frequency, but the tails of the peak die off rather slowly. The blue curve shows the power spectrum we obtain on multiplying the raw signal by the window function shown in [Eq. (%s)](#eq:sine2). While the resulting peak is not as sharp as it is with the raw data, the falloff with separation from the “true” peak is orders of magnitude faster with the windowed data.
+which is a pure cosine wave that makes it through a half-integral number of periods (i.e., $15\frac12$). In [Figure %s](#ft-window), the red curve shows power spectrum computed from these data. It has a strong peak at the “right” frequency, but the tails of the peak die off rather slowly. The blue curve shows the power spectrum we obtain on multiplying the raw signal by the window function shown in [Eq. (%s)](#eq:sine2). While the resulting peak is not as sharp as it is with the raw data, the falloff with separation from the “true” peak is orders of magnitude faster with the windowed data.
 
 :::{figure} figs/FT-window.webp
 :width: 500px
-:label: Fig9
+:label: ft-window
 
 Power spectrum of a pure sinusoidal signal that doesn’t fit in the sampled interval (red curve) and from that signal using the window function of [Eq. (%s)](#eq:sine2).
 :::
