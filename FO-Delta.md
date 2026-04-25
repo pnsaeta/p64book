@@ -11,14 +11,14 @@ We can make a smooth approximation to $\delta(x)$ using any smooth peaked functi
     g(x) = \frac{1}{\sqrt{2 \pi \sigma^2}} e^{-x^2 / 2 \sigma^2}
 \end{equation}
 where the parameter $\sigma$ governs how narrow the peak is, and I have written the prefactor (allegedly) so that $g(x)$ is normalized:
-\begin{equation} \label{eq:gauss2}
+\begin{equation} 
     \int_{-\infty}^{\infty} g(x) \dd{x} = 1
 \end{equation}
 
 We'll verify below that $g(x)$ is indeed normalized. But, first notice that as $\sigma$ gets smaller, the prefactor gets larger and the exponential part falls off more rapidly as $x$ departs from zero.
 
 Delta functions are made to be integrated over:
-\begin{equation}\label{eq:prop1}
+\begin{equation}
   \int_a^b \delta(x) \dd{x} = \begin{cases}
     1 & a < 0 < b \\
     -1 & b < 0 < a \\
@@ -26,7 +26,7 @@ Delta functions are made to be integrated over:
     \end{cases}
 \end{equation}
 and
-\begin{equation}\label{eq:prop2}
+\begin{equation}
   \int_a^b \delta(x-x_0) f(x)\dd{x} = \begin{cases}
     f(x_0) & a < x_0 < b \\
     -f(x_0) & b < x_0 < a \\
@@ -53,7 +53,7 @@ Can we show that $\int_{-\infty}^{\infty} e^{-y^2} \dd{y} = \sqrt{\pi}$? If so, 
 Sadly, we don't have the integrating factor we need to make this integral simple; if we were to let $u = x^2$, then $\dd{u} = 2 x\dd{x}$, but we don't have that factor of $x$ in the integrand.
 
 Here's a beautiful trick for getting around that problem. Let's try to calculate $I^2$:
-\begin{equation}\label{eq:I2}
+\begin{equation}
   I^2 = \int_{-\infty}^{\infty} e^{-x^2}\dd{x} \int_{-\infty}^{\infty} e^{-y^2}\dd{y}
   = \iint\limits_{-\infty}^{\infty} e^{-x^2 - y^2} \dd{y} \dd{x}
 \end{equation}
@@ -73,7 +73,7 @@ Now we have the integration factor we need, so let $u = r^2$, so that $\dd{u} = 
 Therefore, $I = \sqrt{\pi}$, which we can use in [Eq. (%s)](#eq:gauss3) to confirm, indeed, that $g(x)$ is properly normalized.
 
 > If you wonder about why we have included a 2 in the denominator of [Eq. (%s)](#eq:gauss1), it is so that $\sigma^2$ is the **variance** of the probability density function $g(x)$, which is defined as
-\begin{equation}\label{eq:variance}
+\begin{equation}
   \sigma^2 \equiv \int g(x) (x - \mu)^2\dd{x}
 \end{equation}
 where $\mu$ is the mean value of $g(x)$, which here is zero by symmetry.
@@ -89,7 +89,7 @@ where $\mu$ is the mean value of $g(x)$, which here is zero by symmetry.
 ## Fourier Representation of $\delta(x)$
 
 We seek to prove that
-\begin{equation}\label{eq:FourierDelta}
+\begin{equation}
   \boxed{\delta(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ikx} \dd{k}}
 \end{equation}
 
@@ -167,4 +167,4 @@ But this is *exactly* what we need. If $x_1$ and $x_2$ have the same sign, then 
     \delta(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ik x}\dd{k}
 \end{equation*}
 
-Next: [Numerical Fourier Transforms](./FO-Numerical-FFT.md)
+

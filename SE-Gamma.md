@@ -221,7 +221,7 @@ So, that hunch seems to be right; by $n = 10$, our approximation that includes t
 ### Step 4: Series Corrections
 
 We now need to return to [Eq. (%s)](#eq:ybetter). Let
-\begin{equation}\label{eq:q}
+\begin{equation}
   q = \frac{\xi^3}{3n^2} - \frac{\xi^4}{4n^3} + \frac{\xi^5}{5n^4} - \frac{\xi^6}{6n^5} + \cdots
 \end{equation}
 Then,

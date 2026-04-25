@@ -74,7 +74,7 @@ We look for a solution to [Eq. (%s)](#eq:anal-SHODE) with the form
   \psi(y) = e^{-y^2/2} \sum_{k=0}^{\infty} a_k y^{k+s}
 \end{equation}
 for unknown coefficients $a_k$ and possible offset $s$. Provided that the coefficients $a_k$ fall off rapidly enough, this form should be normalizable. Of course, if the sum were to represent the Taylor series of $e^{y^2/2}$, we'd have a problem. That series is
-\begin{equation}\label{eq:asyseries}
+\begin{equation}
   e^{y^2/2} = 1 + \frac{y^2}{2} + \frac{1}{2!} \left(\frac{y^2}{2}\right)^2 +
     \frac{1}{3!} \left(\frac{y^2}{2}\right)^3 + \cdots
 \end{equation}
@@ -84,11 +84,11 @@ for which the ratio of successive terms is
 \end{equation}
 
 Differentiating [Eq. (%s)](#eq:Frobenius) gives
-\begin{equation}\label{eq:d1}
+\begin{equation}
   \psi' = e^{-y^2/2} \sum_{k=0}^{\infty} a_k [(k+s) y^{k+s-1} - y^{k+s+1}]
 \end{equation}
 and then
-\begin{equation}\label{eq:d2}
+\begin{equation}
   \psi'' = e^{-y^2/2} \sum_{k=0}^{\infty} a_k \left[(k+s)(k+s-1)y^{k+s-2} - (k+s+1)y^{k+s}
     -(k+s) y^{k+s} + y^{k+s+2}
    \right]
@@ -101,7 +101,7 @@ Now we need to perform index shifts to combine terms with the same powers of $y$
 \end{equation}
 
 We also need to represent $(y^2 - \epsilon)\psi$ with appropriate index shifting, which gives
-\begin{equation}\label{eq:shift2}
+\begin{equation}
   (y^2 - \epsilon)\psi = e^{-y^2/2} \sum_{j=0} (-\epsilon a_j + a_{j-2} )y^{j+s}
 \end{equation}
 with the understanding that $a_{-2} = 0$. Substituting all these (shifted) series into [Eq. (%s)](#eq:anal-SHODE) gives
@@ -123,7 +123,7 @@ There are a couple of things to notice about this relation. First, it couples on
 The second thing to notice is that for large values of $j$, successive terms in the series all have the same sign, so they don't tend to cancel one another out.
 
 To show that the series must terminate by choosing $\epsilon = 2j + 1$ for some integer $j$, consider the asymptotic form of the ratio in [Eq. (%s)](#eq:ratio) when $j$ is so large that we can neglect the constants. The numerator approaches $2j$ and the denominator approaches $j^2$, so the ratio approaches
-\begin{equation}\label{eq:ratio2}
+\begin{equation}
   \frac{a_{j+2}}{a_j} \to \frac{2}{j}
 \end{equation}
 which has the same limit as [Eq. (%s)](#eq:badlimit) which represents the series for $e^{y^2/2}$.
@@ -132,18 +132,18 @@ If the series does not terminate, then it asymptotically approaches a nonzero co
 ### Energy Eigenvalues
 
 Hence, to yield a physically meaningful solution, we just choose $\epsilon = 2n+1$ for whole number $n$. Using [Eq. (%s)](#eq:escale) to convert to energy implies that the energy eigenvalues are
-\begin{equation}\label{eq:EEV}
+\begin{equation}
   \boxed{E_n = \hslash \omega \left(n + \frac12 \right) \qquad n = 0, 1, 2, \ldots }
 \end{equation}
 
 It should perhaps not be too surprising that the energy of the ground state is not zero, which is the minimum value of the potential. For the expectation value of the potential to vanish would require that we find the electron with certainty within an infinitesimal region surrounding $x = 0$; the wave function would have to be a Dirac $\delta(x)$ function. However, such a solution has infinite kinetic energy, so its total energy is definitely not zero. The ground-state wave function has equal kinetic and potential energy contributions. From the recurrence relation, [Eq. (%s)](#eq:recurrence), with $n = 0$ and $\epsilon = 1$, we see that for $a_0 = 1$, $a_2 = 0$ and the series terminates. Hence, the (non-normalized) ground-state wave function is
-\begin{equation}\label{eq:groundstate}
+\begin{equation}
   \Psi_0 (x) = e^{-y^2/2} = \exp\left(-\frac{m \omega x^2}{2\hslash}\right)
 \end{equation}
 
 > If you'd like to normalize, you can use the fact that $\int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx = \sqrt{\pi/\alpha}$ to get
 
-\begin{equation}\label{eq:normgs}
+\begin{equation}
   \boxed{
     \psi_0 (x) = \left( \frac{m\omega}{\pi\hslash} \right)^{1/4} \exp\left(-\frac{m\omega x^2}{2\hslash} \right)
     }

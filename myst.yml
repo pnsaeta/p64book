@@ -10,7 +10,7 @@ project:
       token: 0ca49335ece925d5b17bcc1cbdfd224add9efe455e267fca
   # keywords: []
   # authors: [Peter N. Saeta]
-  # github:
+  github: pnsaeta/p64book
 
   math:
     '\dd': '\,\mathrm{d}{#1}\;'
@@ -26,7 +26,7 @@ project:
     '\vus': '\hat{\boldsymbol{#1}}'
     '\grad': '\nabla'
     '\div': '\nabla \cdot'
-    '\qqtext': '\qquad\mathrm{#1}\qquad'
+    '\qqtext': '\qquad\text{#1}\qquad'
     '\ev': '\langle #1 \rangle'
     '\bra': '\langle #1 |'
     '\ket': '| #1 \rangle'
@@ -38,6 +38,9 @@ project:
     '\curl': '\nabla \times'
     '\O': '\mathcal{O}(#1)'
     '\sech': '\,\mathrm{sech}'
+    '\Im': '\mathrm{Im}\,'
+    '\Re': '\mathrm{Re}\,'
+    '\quat': '\mathbf{\mathsf{#1}}'
 
   # To autogenerate a Table of Contents, run "myst init --write-toc"
   toc:
@@ -112,11 +115,20 @@ project:
     - title: Projects
       children:
         - file: PR-Project.md
+        - file: PR-Dimensions.md
         - file: PR-Tips.md
         - file: PR-Ideas.md
         - file: PR-Schedule.md
         - file: Interactive-Simulation.ipynb
-
+    - title: Hidden
+      children:
+        - file: FO-Quaternions.md
+        
+  
+  exports:
+    - format: pdf
+      template: plain_latex_book
+      pattern: '*.md'
  
 site:
   template: book-theme

@@ -1,7 +1,7 @@
 # Series
 
 An infinite series is an infinite sum,
-\begin{equation}\label{eq:infseries}
+\begin{equation}
   S = \sum_{n=1}^{\infty} a_n = \lim_{N\to\infty} \sum_{n=1}^N a_n
 \end{equation}
 that is the limit of partial sums having a finite number of terms. For the limit to exist, the magnitude of the terms $a_n$ must go to zero as $n\to\infty$. However, while this is a necessary condition it is not sufficient. Series are among the most important mathematical tools in the physicist's toolbox. You are no doubt already familiar with Taylor series; for problems that are difficult to solve exactly, we can often satisfactory approximations by truncating a Taylor series. For example, the equation of a simple pendulum is
@@ -90,7 +90,7 @@ It is often necessary to know whether an infinite series converges to a finite v
 ## Riemann Zeta Function
 
 Another series that frequently arises in physical theory is the **Riemann zeta** function, which is defined by
-\begin{equation}\label{eq:zeta}
+\begin{equation}
   \zeta(\nu) = \sum_{n=1}^\infty \frac1{n^{\nu}}
 \end{equation}
 If $\nu=1$, this series becomes the harmonic series, which we know to be divergent. For $\nu < 1$ it diverges more rapidly, but for $\nu > 1$ we can use an integral test to check convergence:
@@ -110,7 +110,7 @@ The Riemann zeta function for $\nu = 1.1$. The red and green curves clearly boun
 :::
 
 One place the Riemann zeta function pops up in physics is in the theory of blackbody radiation and the determination of the Stefan-Boltzmann constant, $\sigma$, which relates the power per unit area radiated by an ideal blackbody at temperature $T$:
-\begin{equation}\label{eq:Stefan-Boltzmann}
+\begin{equation}
   p = \sigma T^4 \qquad\text{where}\qquad
   \sigma = \frac{6 \zeta(4) k_{\mathrm{B}}^4}{\pi^2 c^2 \hbar^3}
   = \frac{2 \pi^5 k_{\mathrm{B}}^4}{15 c^2 h^3}

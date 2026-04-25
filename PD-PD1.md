@@ -78,7 +78,7 @@ where $u(x,t)$ is the temperature of the rod and $\kappa(x,t)$ is thermal conduc
     A J(x+\delta x, t) = -A \kappa(x+\delta x,t) \pdv{u(x+\delta x, t)}{x}
 \end{equation}
 Finally, the heat generated in the segment is $G \delta t = g A \delta x \delta t$, where $g$ is the power per unit volume deposited and $\delta t$ is the time over which the heat is deposited. Putting this all together, conservation of energy applied to the little segment gives
-\begin{equation}\label{eq:heat-equation}
+\begin{equation}
   \underbrace{c \rho A \delta x \pdv{u}{t}}_{\text{net power in}} =
   \underbrace{g(x,t) A \delta x\vphantom{\pdv{u}{t}}}_{\text{source power}} \;
   - \underbrace{\kappa(x,t) A \pdv{u(x,t)}{x}}_{\text{heat flow in}} \;
@@ -89,7 +89,7 @@ We can simplify this expression by dividing by $A\delta x$ and taking the limit 
   c \rho \pdv{u}{t} = g + \pdv{}{x}\left(\kappa \pdv{u}{x}\right)
 \end{equation}
 or, if we rearrange to put the differential terms on the left and the source term on the right, we have
-\begin{equation}\label{eq:heat-eq}
+\begin{equation}
   \boxed{c \rho \pdv{u}{t} - \pdv{}{x}\left(\kappa \pdv{u}{x}\right) = g(x,t)}
 \end{equation}
 which is the **one-dimensional heat equation**. Had we been more adventurous and chosen to work in three honest dimensions, we would have found

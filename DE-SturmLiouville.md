@@ -22,14 +22,14 @@ Sturm-Liouville theory is the generalization of this approach to second-order di
   P(x) y ^{\prime\prime} + Q(x) y' + R(x) y = 0
 \end{equation}
 These equations may be put into **self-adjoint form**
-\begin{equation}\label{eq:self-adjoint}
+\begin{equation}
   \boxed{  \dv{}{x}\left[ p(x) \dv{y}{x}\right] + r(x) y = -\lambda w(x) y }
 \end{equation}
 where $w(x)$ is a **weighting factor** that will end up being used in the definition of the inner product of two solutions. Solutions to equations of this form corresponding to different eigenvalues
 $\lambda$ can readily be shown to be orthogonal. They can further be shown to form a complete set, meaning that they can be used as basis vectors to expand an arbitrary function on their domain.
 
 We define the inner product as
-\begin{equation}\label{eq:inner}
+\begin{equation}
   \ev{f,g} = \int_a^b [f(x)]^* g(x) \, w(x) \, dx
 \end{equation}
 Letting the linear operator $L$ be defined by
@@ -37,11 +37,11 @@ Letting the linear operator $L$ be defined by
   L \, y = - \frac{1}{w(x)} \left(\dv{}{x}\left[ p(x) \dv{y}{x}\right] + r(x) y \right)
 \end{equation}
 the original differential equation is cast in the form
-\begin{equation}\label{eq:linop2}
+\begin{equation}
   L\,y = \lambda y
 \end{equation}
 which looks a lot like [Eq. (%s)](#eq:sl-old). To show that $L$ is a **self-adjoint** operator, meaning that
-\begin{equation}\label{eq:selfadjoint}
+\begin{equation}
   \ev{Lf, g} = \ev{f, Lg}
 \end{equation}
 it suffices to integrate twice by parts:
@@ -95,7 +95,7 @@ where $w(x) = x$.
 ### General Case
 
 When $P' \ne Q$, we are looking for a function $w(x)$ so that the Sturm-Liouville eigenvalue problem becomes
-\begin{equation}\label{eq:mSL}
+\begin{equation}
   w(x) L \, y(x) = w(x) \lambda y(x)
 \end{equation}
 Let

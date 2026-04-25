@@ -9,7 +9,7 @@ Here's another option. For small $x$,
   \cosh x = \frac{e^x + e^{-x}}{2} = 1 + \underbrace{\frac{x^2}{2!} + \frac{x^4}{4!} + \frac{x^6}{6!} + \cdots}_{q}
 \end{equation}
 where $q$ is a "small quantity" as long as $x$ isn't too large. So,
-\begin{equation}\label{eq:sech1}
+\begin{equation}
   \sech x = \frac{1}{\cosh x} = \frac{1}{1 + q} = (1 + q)^{-1}
 \end{equation}
 But, the binomial series for $n = -1$ is just

@@ -54,7 +54,7 @@ A reference we can all share is *An Introduction to Computer Simulation Methods:
 ### Monte Carlo Simulations of Thermal Systems
 
 [Some background has been added to the Stochastic page](./ST-Stochastic.md). Start there for background and for a description of the one-dimensional Ising model. A good project topic would be to generalize the model to two or three dimensions. Although there is no ferromagnetic transition of the Ising model in one dimension, there is in two or more dimensions. To get started observing the phase transition, use a modest value of $N$ (e.g., 16) and prepare a plot of the heat capacity (per spin) as a function of temperature in the range $1 \le T \le 3$ with $B = 0$. You should see a peak. Theoretical considerations hold that in the limit of a large system, we expect the following behavior for the magnetization and the heat capacity $C$ in the vicinity of the transition temperature $T_c$,
-\begin{align*}\label{eq:C}
+\begin{align*}
   M(T) & \sim (T_c - T)^\beta \qquad T < T_c  \\
   C(T) & \sim |T - T_c|^{-\alpha}  \\
   \chi(T) & \sim |T - T_c|^{-\gamma}
@@ -72,7 +72,7 @@ Chapter 10 discusses numerical solutions to boundary value problems, including G
 ### Molecular Dynamics
 
 Chapter 8 discusses the dynamics of many-particle systems (often called **molecular dynamics**). We assume that the particles interact with one another via a known potential energy function, such as the Lennard-Jones potential,
-\begin{equation}\label{eq:Lennard-Jones}
+\begin{equation}
   U(r) = 4 \epsilon \left[ \left(\frac{r_0}{r}\right)^{12} - \left(\frac{r_0}{r}\right)^6\right]
 \end{equation}
 $r$ is the distance between the two particles, $\epsilon$ is the depth of the attractive portion of the potential, and $r_0$ is the value of $r$ at which the two terms in brackets are equal and so $U(r_0) = 0$. By taking the gradient of the potential, you can find the force on each of the two particles. Dividing by the appropriate mass then gives you the contribution to the acceleration of each particle caused by this interaction. You must then sum these accelerations over all pairs of particles to determine how to update the particle positions and velocities.

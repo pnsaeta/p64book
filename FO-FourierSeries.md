@@ -95,7 +95,7 @@ That is,
 Can we prove these?
 
 I will first prove [Eq. (%s)](#eq:sinsin) using "classic trig". The proof relies on the trigonometric identity
-\begin{equation}\label{eq:cossum}
+\begin{equation}
     \cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp
     \sin\alpha\sin\beta
 \end{equation}
@@ -273,7 +273,7 @@ for a (negative) constant $\lambda$.
 Consider two such solutions, $u_1^{\prime\prime} = \lambda_1 u_1$ and $u_2^{\prime\prime} = \lambda_2 u_2$.
 Now form the quantity
 \begin{equation}
-  \label{eq:towardBC}
+  
   (u_1^{\prime\prime})^* u_2 - (u_1)^* u_2^{\prime\prime} =  \lambda_1^*
   u_1^* u_2 - u_1^* \lambda_2 u_2 = (\lambda_1^* - \lambda_2) u_1^* u_2
 \end{equation}
@@ -290,7 +290,7 @@ and integrate from $a$ to $b$:
 The term on the left is called the **bilinear concomitant**. If we use the boundary condition $u(a) = 0$ or $u'(a) = 0$, and similarly at $x = b$, then the bilinear concomitant vanishes. Another way to make it vanish is with **periodic boundary conditions**, in which $u(a) = u(b)$ and $u'(a) = u'(b)$.
 
 Let us suppose that we do indeed impose such boundary conditions that make the bilinear concomitant vanish. If $u_2(x) = u_1(x)$, then we get
-\begin{equation}\label{eq:BC0}
+\begin{equation}
   0 = (\lambda_1^* - \lambda_1) \int_a^b |u_1(x)|^2 \, dx
 \end{equation}
 Unless $u_1(x) = 0$, the integral is positive definite, which implies that $\lambda_1$ must be real.
@@ -316,7 +316,7 @@ As an example, suppose we use a parabolic arc that vanishes at the origin and ha
 \end{equation}
 
 Using the orthogonality of the functions defined in [Eq. (%s)](#eq:exa), you can show that
-\begin{equation}\label{eq:result}
+\begin{equation}
   f(x) = \sum_{n = 0}^\infty \frac{32}{\pi^3 (1+2n)^3} \sin\left[\left(n+\frac12\right)\frac{\pi x}{L}\right]
 \end{equation}
 
@@ -330,7 +330,7 @@ Convergence of the Fourier series representation of the parabolic function defin
 :::
 
 The convergence of the previous example seems a bit too good. What happens if we ask the Fourier series to converge to a function that is inconsistent with the boundary conditions we have imposed? Suppose, for instance, that we use the same basis functions of [Eq. (%s)](#eq:exa) to represent a parabola that peaks not at $x = L$ but in the middle of the range? The result is
-\begin{equation}\label{eq:awk}
+\begin{equation}
   g(x) = \frac{4}{L^2} x (L-x) = \sum_{n=0}^\infty \frac{16 - 8 \pi (n+\frac12) (-1)^n}{[\pi(n+\frac12)]^3}
   \sin\left[\pi \left(n+\frac12 \right)\frac{x}{L}\right]
 \end{equation}
@@ -352,20 +352,20 @@ Same as above, but showing versions of the series through increasing number of t
 ## Parseval's Identity
 
 When the bilinear concomitant vanishes, we are guaranteed that basis eigenfunctions $u_n(x)$ corresponding to different eigenvalues $\lambda_n$ are orthogonal: $\ev{u_m, u_n} = 0$ when $m \ne n$. Let us also assume that we have normalized the basis functions so that
-\begin{equation}\label{eq:normalization}
+\begin{equation}
   \ev{u_m, u_n} = \delta_{mn}
 \end{equation}
 (Remember that our inner product is defined as $\ev{u_m, u_n} = \int_a^b u_m^*(x) u_n(x) \dd{x}$.)
 That is, the functions $u_n$ form an **orthonormal basis** for functions on the interval $a \le x \le b$, which means that we can represent an arbitrary function $f(x)$ as
-\begin{equation}\label{eq:arbf}
+\begin{equation}
   f(x) = \sum_{n} a_n u_n(x)
 \end{equation}
 and we can evaluate the coefficients $a_n$ via $a_n = \ev{u_n, f}$. Put another way,
-\begin{equation}\label{eq:compact}
+\begin{equation}
   f(x) = \sum_n \ev{u_n, f} u_n(x)
 \end{equation}
 which is precisely parallel to using an orthonormal basis of $\mathbb{R}^n$ via
-\begin{equation}\label{eq:vector}
+\begin{equation}
   \va{r} = \sum_n \ev{\vu{e}_n, \va{r}} \vu{e}_n
 \end{equation}
 
@@ -392,7 +392,7 @@ The last line, \eqref{eq:Prseval}, is **Parseval's identity**. As a mathematical
 - For solutions of the second-order linear differential equation $u''(x) = \lambda u(x)$, when the bilinear concomitant $[(u'_1)^* u_2 - u_1^* u'_2]_a^b$ vanishes, eigenfunctions $u_n(x)$ corresponding to different eigenvalues $\lambda$ are orthogonal.
 - There are multiple ways to ensure that the bilinear concomitant vanishes, which means that there are multiple sets of orthogonal eigenfunctions that may be used to expand (represent) any function.
 
-Next: [Functions of a Complex Variable](./FO-ComplexCalculus.md)
+
 
 <!--
 1. Have them work out some series of varying symmetry

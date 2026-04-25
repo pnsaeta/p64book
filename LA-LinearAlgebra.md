@@ -56,7 +56,10 @@ There are many familiar examples, such as directed line segments in a plane, usi
  $[a \le x \le b]$, where a square-integrable function $f$ satisfies $\int_a^b |f(x)|^2\dd{x} < \infty$.
 4. The set of all cubic polynomials.
 
-**Pick one of these examples and confirm that all ten axioms are satisfied.**
+:::{exercise}
+
+Pick one of these examples and confirm that all ten axioms are satisfied.
+:::
 
 ### A Slightly Silly but Informative Example
 
@@ -175,6 +178,7 @@ which means that they are not colinear. In general, a vector space of dimension 
 $D$ linearly independent vectors, which are often chosen to be unit vectors in
 each of the Cartesian directions: $\vb{e}_1 = (1,0,0,\ldots)$, $\vb{e}_2 = (0, 1, 0, \ldots)$, etc.
 
+(outer-products)=
 ## Outer Products
 
 The inner product described above takes two vectors of equal dimension and contracts them to produce a scalar. In matrix language, it is the product of the transpose of the first vector (converting a column vector to a row vector) by the second. What happens if we let the first vector remain a column vector but "contract" it with the transpose of the second vector? That is, take

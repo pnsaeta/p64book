@@ -99,14 +99,14 @@ Now we take advantage of the fact that each function solves the differential equ
   &= A(x) [f(x) g'(x) - g(x) f'(x)] = A(x) W(x)  \\
   \frac{1}{W} \dd{W} &= A(x)\dd{x}  \\
   \ln W &= \int A(x)\dd{x} \qquad\longrightarrow\qquad
-  W(x) = c \exp\left[\int A(x)\dd{x}\right] \label{eq:Abel}
+  W(x) = c \exp\left[\int A(x)\dd{x}\right] 
 \end{align*}
 Using this expression (known as **Abel's formula**) and knowledge of one of the two solutions, we can generate a first-order equation to yield the other solution.
 
 ### Exercise — Finding a second solution
 
 Consider the differential equation
-\begin{equation}\label{eq:BDP}
+\begin{equation}
   x^2 y'' + 2 x y' - 2y = 0
 \end{equation}
 for $x > 0$. (a) Show that $y_1(x) = x$ is a solution. (b) Use this solution and Abel's formula to find the second solution, $y_2(x)$.
@@ -120,7 +120,7 @@ The method of Frobenius is to way to solve differential equations that aren’t 
 which is a generalization of a Taylor series that includes the possibility of negative or nonintegral powers, and substitute it into the differential equation. ($s$ is an unknown constant.) We then perform appropriate index shifts to group all terms to the same power of $x$. Since each power of $x$ is a linearly independent function, the coefficient of For a homogeneous ODE, each of these must be zero.
 
 To illustrate, let's apply the method to Bessel's equation,
-\begin{equation}\label{eq:Bessel}
+\begin{equation}
   x^2 y^{\prime\prime} + x y' + (x^2 - n^2) y = 0
 \end{equation}
 See [the section on Bessel's equation](./PD-PD3.md#bessel-functions) for some background on why this equation arises in physical problems.

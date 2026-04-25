@@ -11,4 +11,4 @@ If we are really thinking about a periodic signal, the analogous idea is a **Fou
 3. Before generalizing Fourier series to Fourier transforms, we will explore the extension of the notions of differential and integral calculus to [functions of a complex variable](./FO-ComplexCalculus.md) and develop [contour integration] (FO-ContourIntegration.md).
 4. Finally, we look at [Fourier transforms](./FO-FourierTransforms.md).
 
-Next: [The Algebra of Complex Numbers](./FO-ComplexVariables.md)
+

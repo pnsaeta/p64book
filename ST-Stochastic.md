@@ -92,7 +92,7 @@ where the magnetization, $M$, is simply $\sum_i s_i$.
 ### Theoretical expectations
 
 It is possible to solve the one-dimensional Ising model analytically. For $B = 0$, the relationship between $E$ and $T$ is
-\begin{equation}\label{eq:theory}
+\begin{equation}
   E(T) = -N \tanh J/T
 \end{equation}
 

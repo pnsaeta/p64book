@@ -32,7 +32,7 @@ where the **Dirac delta function** is the limiting case of a peak with unit area
 ## The Limit of a Fourier Series
 
 As usual, we will sneak up on the infinite interval by working on the interval  $-T \le t \le T$ and then gently taking the limit as $T\to\infty$. I will use the basis functions
-\begin{equation}\label{eq:basis}
+\begin{equation}
   u(t) = e^{-i \omega t} \qqtext{where} u(-T) = e^{i\omega T} = u(T) = e^{-i\omega T}
 \end{equation}
 which implies that
@@ -50,7 +50,7 @@ for integer $n$. Note that these basis functions are not normalized, since
     \ev{u_n, u_m} = 2 T \delta_{n m}
 \end{equation*}
 A Fourier series representation of $f(t)$ using these basis functions is thus
-\begin{equation}\label{eq:FSrep}
+\begin{equation}
   f(t) = \sum_{n = -\infty}^{\infty} a_n u_n(t)
   = \frac{1}{2T} \sum_{n=-\infty}^{\infty} \ev{u_n, f} u_n(t)
   = \frac{1}{2T} \sum_{n=-\infty}^{\infty} \int_{-T}^{T} \dd{t'} e^{i \omega_n t'} f(t') \; e^{-i \omega_n t}
@@ -62,12 +62,12 @@ As $T$ gets large, the "distance" between successive values of $\omega_n$,
     \Delta \omega = \omega_{n+1} - \omega_n = \frac{\pi}{T}
 \end{equation*}
 gets very small. Let's use this relation to modify the prefactor in the expansion:
-\begin{equation}\label{eq:gettingthere}
+\begin{equation}
   f(t) = \sum_{n=-\infty}^{\infty} \frac{\Delta \omega}{2\pi}
   \underbrace{\left[ \int_{-T}^{T} \dd{t'} e^{i \omega_n t'} f(t') \right]}_{\tilde{f}(\omega_n)} \; e^{-i\omega_n t}
 \end{equation}
 We will define the integral in brackets as the function $\tilde{f}(\omega_n)$; provided that $f(t')$ goes to zero strongly enough as $|t'|$ gets large, this integral should converge to a well-defined function of $\omega_n$ in the limit as $T \to \infty$. Then
-\begin{equation}\label{eq:there}
+\begin{equation}
   f(t) = \frac{1}{2\pi} \sum_{n = -\infty}^{\infty} (\Delta \omega) \tilde{f}(\omega_n) e^{-i\omega_n t} = \frac{1}{2\pi} \int_{-\infty}^{\infty} \tilde{f}(\omega) e^{-i\omega t} \dd{\omega}
 \end{equation}
 where in the final step we have converted the infinite sum into an integral, as appropriate as $T \to \infty$ and $\Delta \omega \to 0$.
@@ -144,7 +144,7 @@ The pole at the origin lies directly on the contour. We consider distorting the 
 
 To avoid ploughing through the pole at the origin, we have to make a slight detour around $\omega = 0$.
 Let us suppose for the moment that $T$ is negative (we'll worry about positive $T$ momentarily). When $T < 0$, we can close the contour in the upper half-plane, as we have argued above. So, we contemplate a slightly distorted contour, as illustrated in [Figure %s](#avoidance), in which we make a slight detour to avoid the pole at the origin. In making this detour, we have indeed altered the value of the integral, but we can readily compute by how much. Along the tiny semicircle at radius $\epsilon$, $\omega = \epsilon e^{i\phi}$ and the path integral from $\phi=\pi$ to $\phi=0$ evaluates to
-\begin{equation}\label{eq:detour}
+\begin{equation}
   \int \frac{e^{-i\omega T}}{\omega} \dd{\omega} = \int_\pi^0 \frac{e^{-i\omega T}}{\epsilon e^{i\phi}} i\epsilon e^{i\phi}\dd{\phi} = -\int_0^\pi e^{-i \epsilon T(\cos\phi + i\sin\phi)} i \dd{\phi}
 \end{equation}
 In the limit as $\epsilon \to 0$, the integrand becomes $i$ and the integral is equal to $-i\pi$. That is, **it is equal to $-\frac12$ of the value we would get on integrating entirely around the pole**. It is negative, because we are going around the pole backwards, and it is half because we only go halfway around. Since the closed contour encloses no poles, the value of the integral on the contour is zero, but we must subtract the contribution we introduced by distorting the contour. So, we get that
@@ -161,7 +161,7 @@ Combining these two results, we get
     g(t) = \frac12 \left[\mathrm{sgn}(t+\tau) - \mathrm{sgn}(t-\tau) \right]
 \end{equation*}
 where
-\begin{equation}\label{eq:sgn}
+\begin{equation}
   \mathrm{sgn}(x) = \begin{cases}
     1 & x > 0 \\
     -1 & x < 0 \\
@@ -200,7 +200,7 @@ Another example function that arises in physics with this property is the hyperb
 ## Convolution
 
 The **convolution** of functions $f(t)$ and $g(t)$ is defined by
-\begin{equation}\label{eq:convolution}
+\begin{equation}
    (f * g)(t) = \int_{-\infty}^{\infty} g(t') f(t - t') \dd{t'}
 \end{equation}
 and represents how one signal gets smeared out by a finite-width response function. [Figure %s](#convo1) illustrates how a Gaussian response function affects an asymmetric triangular pulse.
@@ -235,13 +235,13 @@ That is, **the Fourier transform of the convolution is the product of the Fourie
 ## Correlation
 
 The **correlation** of functions $f(t)$ and $g(t)$ is closely related to the convolution operation just described. It is defined by
-\begin{equation}\label{eq:correlation}
+\begin{equation}
   \mathrm{Corr}(f, g)(t) = \int_{-\infty}^{\infty} f(\tau) g(\tau+t) \dd{\tau}
 \end{equation}
 You may readily confirm that the Fourier transform of the correlation is the product of $\tilde{f}(\omega) [\tilde{g}(\omega)]^*$, which is known as the **correlation theorem**.
 
 By extension, the autocorrelation of a function with itself satisfies
-\begin{equation}\label{eq:autocorrelation}
+\begin{equation}
   \mathrm{FT}\left[\mathrm{Corr}(f, f)
   \right] = |\tilde{f}(\omega)|^2
 \end{equation}
@@ -257,4 +257,4 @@ which is known as the **Wiener-Khinchin theorem**. The autocorrelation of a func
 \end{equation}
 where the integral in the denominator is for proper normalization. Calculate $\Delta t$ and the corresponding uncertainty in frequency, $\Delta \omega$. How does the uncertainty product for a hyperbolic secant pulse, $(\Delta \omega)(\Delta t)$, compare to the value of $1/2$ obtained for a gaussian?
 
-Next: [Numerical Fourier Transforms](./FO-Numerical-FFT.md)
+

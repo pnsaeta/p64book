@@ -20,7 +20,7 @@ There are more involved ways to solve $z^2 = x$ that preserve the commutative pr
   -1 &= i^2 = j^2 = k^2   \\
   i j &= k = - j i \qqtext{and cyclic permutations}
 \end{align*}
-The quaternions have three distinct square roots of $-1$, and the products of these roots are antisymmetric; the multiplication of quaternions does not commute. Although Gauss invented them (for himself), William Rowan Hamilton (after whom the hamiltonian is named) independently developed them and spent much of his career developing their properties. Quaternions were all the rage when **James Clerk Maxwell** was working out electromagnetic theory and figure prominently in his treatise. Before long, **Josiah Willard Gibbs** and **Oliver Heaviside**  developed vector notation and the quaternions were shelved, by and large, although they can be very convenient for representing rotations in three-dimensional space. Out of fondness for quaternions, mathematicians persist in using $\vb{i}$, $\vb{j}$, and $\vb{k}$ for unit vectors in the $x$, $y$, and $z$ directions, respectively, but that's just silly and certainly does not generalize to the curvilinear coordinate systems that play such an important role in physics.
+The quaternions have three distinct square roots of $-1$, and the products of these roots are antisymmetric; the multiplication of quaternions does not commute. Although Gauss invented them (for himself), William Rowan Hamilton (after whom the hamiltonian is named) independently developed them and spent much of his career developing their properties. Quaternions were all the rage when **James Clerk Maxwell** was working out electromagnetic theory and figure prominently in his treatise. Before long, **Josiah Willard Gibbs** and **Oliver Heaviside** developed vector notation and the quaternions were shelved, by and large, although they can be very convenient for representing rotations in three-dimensional space. Out of fondness for quaternions, mathematicians persist in using $\vb{i}$, $\vb{j}$, and $\vb{k}$ for unit vectors in the $x$, $y$, and $z$ directions, respectively, but that's just silly and certainly does not generalize to the curvilinear coordinate systems that play such an important role in physics.
 
 ### Argand Plane
 
@@ -39,7 +39,7 @@ Of course, we could also use a polar coordinate system in which
   \phi &= \arctan(y/x) &\qquad y &= r \sin\phi = \Im(z) 
 \end{align*}
 Using Euler’s identity,
-\begin{equation}\label{eq:Euler}
+\begin{equation}
   e^{i \phi} = \cos\phi + i \sin\phi
 \end{equation}
 we have
@@ -77,4 +77,4 @@ Or another:
 \end{align*}
 You can confirm the plausibility of this last identity by checking out $\theta \in \{0, \frac\pi2, \pi\}$.
 
-Next: [Fourier Series](./FO-FourierSeries.md)
+

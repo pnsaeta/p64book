@@ -20,16 +20,17 @@ The function $G(x,t)$ that describes how the system responds to a unit impulse (
 
 To solve [Eq. (%s)](#eq:Green), note that the delta functions scream that we integrate over them, since that is their mission in life. Therefore, let us take the (double) Fourier transform of the equation, to obtain the equation for $\tilde{G}(k,\omega)$:
 \begin{align*}
-  \int_{-\infty}^{\infty} \dd{t} e^{i\omega t} \int_{-\infty}^{\infty} \dd{x} e^{i k x} \left(c \rho \pdv{G}{t} - \kappa \pdvs{G}{x}\right)
+  \int_{-\infty}^{\infty} \dd{t} e^{i\omega t} \int_{-\infty}^{\infty} \dd{x} e^{i k x} &\left(c \rho \pdv{G}{t} - \kappa \pdvs{G}{x}\right) \\
   &=
   \int_{-\infty}^{\infty} \dd{t} e^{i\omega t} \int_{-\infty}^{\infty} \dd{x} e^{i k x} \delta(x-x') \delta(t-t')
    \\
   \left[c \rho (-i\omega) - \kappa (-i k)^2\right] \tilde{G} &= e^{i(kx'+\omega t')}  \\
   \tilde{G}(k,\omega) &= \frac{e^{i(kx'+\omega t')}}{\kappa k^2 - i c \rho \omega}
 \end{align*}
+To evaluate the integrals on the left-hand side, I have integrated by parts and assumed that $G$ dies strongly enough at infinity.
 
 Now, "all" that remains is for us to take the (double) inverse Fourier transform to obtain the function $G(x,t)$. Piece of cake!? That is, the integral we need to compute is
-\begin{equation}\label{eq:ifft}
+\begin{equation}
   G(x,t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \dd{k}\frac{1}{2\pi} \int_{-\infty}^\infty \dd{\omega}
   \frac{e^{i(kx'+\omega t')}}{\kappa k^2 - i c \rho \omega}
   e^{-i\omega t} e^{-ikx}

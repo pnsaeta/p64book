@@ -1,7 +1,7 @@
 # PDEs II — Laplace’s Equation
 
 Laplace’s equation
-\begin{equation}\label{eq:Laplace}
+\begin{equation}
   \laplacian V = \pdvs{V}{x} + \pdvs{V}{y} + \pdvs{V}{z} = 0
 \end{equation}
 describes the electrostatic potential $V$ in a charge-free region of space. It also describes the steady-state temperature distribution in a region of space that lacks sources or sinks (if we substitute $T$ for $V$).
@@ -156,7 +156,7 @@ $$
     \div \vb{A} = \frac1r \pdv{(r A_r)}{r} + \frac1r \pdv{A_\theta} {\theta}
 $$
 Hence, the laplacian in polar coordinates is
-\begin{equation}\label{eq:LaplPolar}
+\begin{equation}
   \boxed{
     \laplacian V = \frac1r \pdv{}{r}\left(r \pdv{V}{r}\right) + \frac{1}{r^2} \pdvs{V}{\theta} =
     \pdvs{V}{r} + \frac{1}{r} \pdv{V}{r} + \frac{1}{r^2} \pdvs{V}{\theta}
@@ -238,7 +238,7 @@ $$
     2 \int_0^\pi \sin m\theta\dd{\theta} = -\frac{2}{m} \left. \cos m\theta \right|_0^\pi = \frac{2}{m}(1 - (-1)^m)
 $$
 Hence,
-\begin{equation}\label{eq:LaplRound}
+\begin{equation}
   V(r,\theta) = \frac{4}{\pi} \sum_{n \text{ odd}} \frac{1}{n} \left(\frac{r}{a}\right)^n \sin n\theta
 \end{equation}
 

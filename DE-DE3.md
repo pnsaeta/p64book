@@ -3,7 +3,7 @@
 We have seen how to solve first-order differential equations of the form
 \begin{equation}
   \dv{v}{t} = f(v) \qquad\text{or}\qquad \dv{x}{t} = g(x)
-  \label{eq:firstorder}
+  
 \end{equation}
 
 However, Newton’s equations of motion (in one dimension) are typically *second-order*
@@ -45,7 +45,7 @@ Let's say that again. To solve a second-order differential equation of the form
 \end{equation}
 
 use **two dependent variables**, $x(t)$ and $v(t)$, to write the coupled equations
-\begin{equation}\label{eq:blah}
+\begin{equation}
   \dv{}{t}
   \begin{bmatrix}
     x(t) \\ v(t)
@@ -394,21 +394,21 @@ may be Cartesian, but may also be angles or other convenient quantities.
 to find the equations of motion.
 
 In this case, the potential energy is
-\begin{equation}\label{eq:U}
+\begin{equation}
   U = - m g \ell \cos\theta
 \end{equation}
 if we measure $\theta$ from the south pole and the kinetic energy is
-\begin{equation}\label{eq:T}
+\begin{equation}
   T = \frac12 m \ell^2 ( \dot{\theta}^2 + \sin^2\theta \dot{\phi}^2)
 \end{equation}
 
 After computing the lagrangian $L = T-U$ and applying the Euler-Lagrange equation
 for $\theta$ and $\phi$, we get the following equations of motion:
 \begin{align*}
-  \ddot{\theta} &= \sin\theta \cos\theta \dot{\phi}^2 - \frac{g}{l} \sin\theta \label{eq:thd} \\
-  \ddot{\phi} &= - 2\frac{\dot{\phi}_0 \sin^2 \theta_0}{\sin^3 \theta} \cos\theta \; \dot{\theta} \label{eq:phid}
+  \ddot{\theta} &= \sin\theta \cos\theta \dot{\phi}^2 - \frac{g}{l} \sin\theta  \\
+  \ddot{\phi} &= - 2\frac{\dot{\phi}_0 \sin^2 \theta_0}{\sin^3 \theta} \cos\theta \; \dot{\theta} 
 \end{align*}
 
 Use these dynamical equations and `solve_ivp` to compute trajectories in the projection of the pendulum's position in the $xy$ plane.
 
-Next: [Symplectic Integrators](./DE-Symplectic.md)
+

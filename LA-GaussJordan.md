@@ -203,7 +203,6 @@ If we were now to successively apply inverse elementary matrices from the left, 
   \qqtext{so that}
   \mat{A} = \mat{L}\cdot\mat{U}
 \end{equation*}
-
 What would the inverse of $\mat{E}_{23}$ look like? Well, $\mat{E}_{23}$ multiplies row 2 by 1 and adds it to row 3. Undoing this procedure would multiply row 2 by $-1$ and add it to row 3:
 \begin{equation*}
   \mat{E}_{23}^{-1} = \begin{pmatrix}
@@ -296,7 +295,7 @@ Multiplying the first row by $c_{21} = -1/2$ and adding to the second row, follo
 \end{equation}
 
 Before proceeding to the inverse, we have managed the LU decomposition of the matrix $\mat{P}\cdot\mat{A}$ as
-\begin{equation}\label{eq:LU}
+\begin{equation}
   \mat{P} \cdot \mat{A} =
   \underbrace{\begin{pmatrix}
   1 & 0 & 0 \\ 1/2 & 1 & 0 \\ -1 & 0 & 1
@@ -403,4 +402,4 @@ Finally, multiply row 2 by $1/2$ and add it to the first row
 \end{equation*}
 which yields the same result for the inverse as before. Note that even though we permuted the first and second rows to use the largest available pivot, **we get the same inverse matrix** because we also permuted the rows of the auxilliary matrix that started as the identity.
 
-Next: [Hilbert Spaces](./LA-HilbertSpace.md)
+

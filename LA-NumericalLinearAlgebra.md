@@ -187,9 +187,18 @@ ax.set_title(r"$k = %d$" % k)
 ax.axis('off')
 ~~~~
 
-:::{figure} figs/mudd-5.webp
+:::{figure}
 :width: 200px
 :label: mudd-5
+:class: grid grid-cols-3 items-end gap-4
+
+![](./figs/mudd-5.webp)
+![](./figs/mudd-10.webp)
+![](./figs/mudd-20.webp)
+
+![](./figs/mudd-40.webp)
+![](./figs/mudd-80.webp)
+![Original](./figs/Harvey-Mudd.jpg)
 
 Approximations to the original “matrix” keeping only the $k$ strongest singular values. The final image is the original.
 :::

@@ -1,17 +1,15 @@
 # Diagonalization
 
-[Back to the top](./LA-LinearAlgebra.md)
-
 ## Hermitian Operators
 
 Let’s practice with Dirac notation. Recall that if $\hat{A}\ket{a} = \ket{b}$, then $\bra{a} \hat{A}^{\dagger} = \bra{b}$. That is, the adjoint operator $\hat{A}^{\dagger}$ turns the bra of $\ket{a}$ into the bra of $\ket{b}$. Is this consistent with matrix operations?
 
 - We can represent $\hat{A}$ by a square matrix with elements $A_{ij}: \quad b_i = \sum_{j=1}^N A_{ij} a_j$
 - Taking the complex conjugate of this equation gives
-\begin{equation}\label{eq:HO1}
+  \begin{equation}\label{eq:HO1}
   b_i^* = \sum_{j=1}^N A_{ij}^* a_j^* = \sum_{j=1}^N a_j^* A_{ji}
-\end{equation}
-   where I have used the definition that the matrix of the adjoint operation is the conjugate transpose of the operator matrix.
+  \end{equation}
+  where I have used the definition that the matrix of the adjoint operation is the conjugate transpose of the operator matrix.
 - Since [Eq. (%s)](#eq:HO1) expresses the multiplication of a row vector, $(a_1^*, \ldots, a_N^*)$ by matrix $A_{ji}$, it yields the row vector $(b_1^*, b_2^*, \ldots)$, which is the conjugate transpose of the original column vector $b_i$.
 
 A **similarity transformation** of a square matrix $\mat{A}$ is a product of the form
@@ -75,7 +73,7 @@ The norm of a vector is positive-definite, and by assertion, so is $\vb{x}^{\rm 
 
 What is a physical example of a positive-definite matrix? Consider the kinetic energy of a rotating rigid body. Choosing an origin on the axis of rotation, the velocity of any point on the body is given by
 \begin{equation*}
-    \vb{v}_i = \vb*{\omega}\cross\vb{r}_i
+    \vb{v}_i = \vbs{\omega}\cross\vb{r}_i
 \end{equation*}
 
 The kinetic energy of a mass $m_i$ at $\vb{r}_i$ is
@@ -84,17 +82,17 @@ The kinetic energy of a mass $m_i$ at $\vb{r}_i$ is
      \frac12 m_i (\vbs{\omega}\cross\vb{r}_i) \cdot
      (\vbs{\omega}\cross\vb{r}_i)
 \end{equation*}
-Let us decompose $\vb{r}_i$ into its components parallel and perpendicular to $\vb*{\omega}$:
+Let us decompose $\vb{r}_i$ into its components parallel and perpendicular to $\vbs{\omega}$:
 \begin{equation*}
     \vb{r}_i = \vb{r}_i^{\parallel} + \vb{r}_i^{\perp}
 \end{equation*}
-The magnitude of the cross product with $\vb*{\omega}$ is $\omega r_i^{\perp} = \omega |\vb{r}_i - \vb{r}_i^{\parallel}|$, so the magnitude squared is
+The magnitude of the cross product with $\vbs{\omega}$ is $\omega r_i^{\perp} = \omega |\vb{r}_i - \vb{r}_i^{\parallel}|$, so the magnitude squared is
 \begin{equation*}
     (\vbs{\omega}\cross\vb{r}_i) \cdot (\vbs{\omega}\cross\vb{r}_i)
-    = \omega^2 r_i^2 - (\vb*{\omega}\cdot\vb{r}_i)^2
+    = \omega^2 r_i^2 - (\vbs{\omega}\cdot\vb{r}_i)^2
     = \vbs{\omega}^{\rm T} \cdot (r_i^2 \mat{I} - \vb{r}_i \cdot \vb{r}_i^{\rm T}) \cdot \vbs{\omega}
 \end{equation*}
-(Note the [outer product](./LA-LinearAlgebra.html#outer-products) in the final expression.)
+(Note the [outer product](#outer-products) in the final expression.)
 Therefore, we can express the kinetic energy of the rotating rigid body as
 \begin{equation*}
     K = \frac12

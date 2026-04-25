@@ -1,7 +1,7 @@
 # Krylov Sets
 
 First a preliminary definition: given a square matrix $\mat{A}$, its **minimal polynomial** is defined by
-\begin{equation}\label{eq:minimal-poly}
+\begin{equation}
   q(\mat{A}) = \alpha_0 \mat{I} + \alpha_1 \mat{A} + \alpha_2 \mat{A}^2 + \cdots + \alpha_l \mat{A}^l = 0
 \end{equation}
 where $\alpha_0 \ne 0$ and $l$ is called the minimal degree of $\mat{A}$. If the dimension of $\mat{A}$ is $N$, $l \le N$.
@@ -31,7 +31,7 @@ and isolate the first term:
     \mat{A}^{-1} = -\frac{1}{\alpha_0} \sum_{j=0}^{l-1} \alpha_{j+1} \mat{A}^j
 \end{equation*}
 Multiplying on the right by $\vb{b}$ completes the demonstration:
-\begin{equation}\label{eq:Krylov}
+\begin{equation}
    \boxed{ \vb{x} = \mat{A}^{-1} \cdot\vb{b} = -\frac{1}{\alpha_0} \sum_{j=0}^{l-1} \alpha_{j+1} \mat{A}^j\cdot\vb{b} }
 \end{equation}
 If $l \ll \mathrm{dim}(\mat{A})$ — which is a **big if** — we can use this insight to develop an efficient way to solve [Eq. (%s)](#eq:mateq). This approach is generally interesting and useful for very large sparse matrices.

@@ -12,7 +12,7 @@ At the point of discontinuity at $t = 0$, the series is clearly converging to th
 Is there a way to quantify this overshoot?
 
 Recall that we found that the series representing the square wave is
-\begin{equation}\label{eq:squarewave}
+\begin{equation}
     f(t) = \frac{4}{\pi} \sum_{n\text{ odd}}^\infty \frac1n
     \sin\left(\frac{  2\pi n t}{T}\right)
 \end{equation}
@@ -22,7 +22,7 @@ Recall that we found that the series representing the square wave is
 It would be nice if we could convert this trigonometric series to a geometric series, which would make it easier for us to manipulate. Can we do that?
 
 From Euler's formula, $e^{i \phi} = \cos\phi + i \sin\phi$, we could rewrite this series as
-\begin{equation}\label{eq:sw2}
+\begin{equation}
   f(t) = \frac{4}{\pi} \Im \sum_{n\text{ odd}} \frac{1}{n} e^{i n \omega t}
 \end{equation}
 where I have let $\omega = 2 \pi / T$ for notational convenience.
@@ -43,12 +43,12 @@ The series is geometric, with ratio $r = e^{2i\omega t}$; we know how to sum suc
   g'_N(t) = \frac{4 \omega}{\pi} \Im \left( ie^{i\omega t} \frac{1 - e^{i 2(N+1) \omega t}}{1 - e^{2i\omega t}} \right)
 \end{equation}
 It is often handy to symmetrize the numerator and denominator, which we could do by factoring out $e^{i(N+1)\omega t}$ from the numerator and $e^{i\omega t}$ from the denominator:
-\begin{equation*}
-    g'_N(t) = \frac{4\omega}{\pi} \Im \left(
+\begin{align*}
+    g'_N(t) &= \frac{4\omega}{\pi} \Im \left(
         i e^{i\omega t} \frac{e^{i(N+1)\omega t}}{e^{i\omega t}} \frac{e^{-i(N+1)\omega t} - e^{i(N+1)\omega t}}{e^{-i\omega t} - e^{i\omega t}}
-        \right)
-        = \frac{4\omega}{\pi} \Im \left( i e^{i(N+1)\omega t} \frac{\sin(N+1)\omega t}{\sin \omega t} \right)
-\end{equation*}
+        \right) \\
+    &= \frac{4\omega}{\pi} \Im \left( i e^{i(N+1)\omega t} \frac{\sin(N+1)\omega t}{\sin \omega t} \right)
+\end{align*}
 The sine terms are clearly real, so the imaginary part of the term in large parentheses is
 \begin{equation*}
     g'_N(t) = \frac{4\omega}{\pi} \cos(N+1)\omega t \frac{\sin(N+1)\omega t}{\sin\omega t}

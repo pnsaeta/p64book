@@ -23,7 +23,7 @@ Assuming that $x(t)$ goes to zero as $t \to \pm \infty$, the integrated term van
     \text{FT} (\dot{x}) = -i\omega \tilde{x}(\omega)
 \end{equation*}
 You can readily verify that each time derivative brings down another factor of $(-i\omega)$, so that the Fourier transform of [Eq. (%s)](#eq:DDSHO2) is
-\begin{equation}\label{eq:FTDDSHO}
+\begin{equation}
   [(-i\omega)^2 - 2 \beta i \omega + \omega_0^2] \tilde{x}(\omega) = \frac1m \tilde{F}_0(\omega)
 \end{equation}
 Solving for $\tilde{x}$, we have
@@ -81,7 +81,7 @@ so that
     \end{cases}
 \end{equation}
 and
-\begin{equation}\label{eq:convo}
+\begin{equation}
   x(t) = \int_{-\infty}^{t} F_0(t') G(t-t') \dd{t'}
 \end{equation}
 
@@ -148,7 +148,7 @@ First, let's simplify the denominator:
     (\omega_{\pm}^2 - \Omega^2) = \omega_1^2 \mp 2 \omega_1 \beta i - \beta^2 -\Omega^2
 \end{equation*}
 It will be convenient to express this value in polar representation, so define
-\begin{equation}\label{eq:polars1}
+\begin{equation}
   \Gamma \equiv \omega_1^2 - \beta^2 - \Omega^2
   \qquad
   \Delta \equiv \sqrt{\Gamma^2 + 4\beta^2 \omega_1^2}
@@ -161,12 +161,12 @@ which gives
 \end{equation*}
 
 Noting that $(\omega_+ - \omega_-) = 2 \omega_1$, the residues are
-\begin{equation}\label{eq:res1}
+\begin{equation}
   a_{-1}(\omega_+) = \frac{ e^{-i\omega_+ t} - e^{-i\omega_+(t-T)}}
   {\Delta e^{-i\varphi} (2\omega_1)}
 \end{equation}
 and
-\begin{equation}\label{eq:res2}
+\begin{equation}
   a_{-1}(\omega_-) = \frac{ e^{-i\omega_- t} - e^{-i\omega_-(t-T)}}
   {\Delta e^{i\varphi} (-2\omega_1)}
 \end{equation}
@@ -213,7 +213,7 @@ Now we need to consider the poles at $\omega \to \pm \Omega$. First, let's work 
       \Omega^2 - \omega_0^2 + 2 \beta \Omega i\big]}
 \end{equation*}
 Once again, let's represent the term in brackets in polars by defining
-\begin{equation}\label{eq:moredefs}
+\begin{equation}
   \gamma \equiv \Omega^2 - \omega_0^2
   \qquad
   \delta \equiv \sqrt{\gamma^2 + 4 \beta^2 \Omega^2}
@@ -263,7 +263,7 @@ Let's reprise the definitions we've made:
 \end{align*}
 
 In terms of these definitions, the solution for $x(t)$ is
-\begin{equation}\label{eq:amazing}
+\begin{equation}
   x(t) = \begin{cases}
   0 & t < 0 \\
   -\frac{F_0}{m}\bigg[

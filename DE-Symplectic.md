@@ -42,8 +42,8 @@ The method is called leapfrog, because we alternately update the position and th
 
 More generally, a **symplectic integrator** subdivides a time step $\Delta t$ into $k$ parts, and for each part, updates first the velocity and then the position using the equations
 \begin{align*}
-  v_i &= v_{i-1} + (\Delta t) c_i a(x_{i-1})  \label{eq:vupdate} \\
-  x_i &= x_{i-1} + (\Delta t) d_i v_i \label{eq:xupdate}
+  v_i &= v_{i-1} + (\Delta t) c_i a(x_{i-1})   \\
+  x_i &= x_{i-1} + (\Delta t) d_i v_i 
 \end{align*}
 The leapfrog method uses $c_i = (\frac12, \frac12)$ and $d_i = (1, 0)$ and is second order ($k=2$). Higher-order methods are possible, too. A third-order integrator uses $c_i = (\frac{7}{24}, \frac34, -\frac{1}{24})$ and $d_i = (\frac23, -\frac23, 1)$, and a fourth-order one uses ($q \equiv 2^{1/3}$)
 \begin{align*}
@@ -64,7 +64,7 @@ The degree of energy nonconservation, $|E - E_0|$, as a function of time for the
 ## Why does a symplectic integrator conserve energy?
 
 I'm going to use the SHO as the example. The equation of motion is
-\begin{equation}\label{eq:SHO}
+\begin{equation}
   \ddot{x} + \omega^2 x = 0
 \end{equation}
 We now break it apart into two coupled first-order differential equations:
@@ -120,7 +120,7 @@ Noting that
     \end{pmatrix}
 \end{equation*}
 and multiplying from the left we get
-\begin{equation}\label{eq:M}
+\begin{equation}
   \begin{pmatrix} x_{n+1} \\ v_{n+1} \end{pmatrix}
   = \begin{pmatrix}
     1 & \Delta t \\ 0 & 1
@@ -143,7 +143,7 @@ and multiplying from the left we get
 \end{equation}
 
 The matrix $\mat{M}$ is called the **propagator**: it tells us how to propagate the state vector at time $n$ to the state vector at time $n+1$. By induction,
-\begin{equation}\label{eq:propagation}
+\begin{equation}
   \begin{pmatrix} x_{n} \\ v_{n} \end{pmatrix}
   = \mat{M}^n
   \begin{pmatrix} x_{0} \\ v_{0} \end{pmatrix}
@@ -185,7 +185,7 @@ The matrix $\mat{M}$ is not diagonal in the $(x_n, v_n)$ basis. Suppose we find 
     \mat{S}^{-1}\widetilde{\mat{M}}\mat{S} = \mat{M}
 \end{equation}
 where $\widetilde{\mat{M}}$ is diagonal. [Equation (%s)](#eq:similarity) is called a **similarity transformation**. It is a change of basis that yields a diagonal representation of matrix $\mat{M}$. Since $\widetilde{\mat{M}}$ is diagonal, we can write
-\begin{equation}\label{eq:mtilde}
+\begin{equation}
   \widetilde{\mat{M}} = \begin{pmatrix} \gamma_+ & 0 \\ 0 & \gamma_- \end{pmatrix}
 \end{equation}
 Then
@@ -209,7 +209,7 @@ To solve for the eigenvalues $\gamma_{\pm}$, we calculate
     \end{pmatrix} = 0
 \end{equation*}
 which simplifies to
-\begin{equation}\label{eq:gain}
+\begin{equation}
   \gamma^2 + \gamma[\omega^2 (\Delta t)^2 - 2] + 1 = 0
 \end{equation}
 Let $\theta \equiv \omega \Delta t$; it represents the angle through which the phase of the oscillator moves in the interval $\Delta t$. Then
@@ -227,4 +227,4 @@ For $\theta < 2$, the radical is real and $\gamma$ is complex. It's magnitude is
 \end{equation*}
 Wow. This means that for $\theta < 2$, the eigenvalues (gain) have magnitude 1, which means that the solution neither grows nor shrinks over time.
 
-Next: [Quantum SHO](./DE-SHO-analytic.md)
+

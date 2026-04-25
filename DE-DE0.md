@@ -1,7 +1,7 @@
 # First-Order ODEs
 
 A linear first-order differential equation has the form
-\begin{equation}\label{eq:DE1}
+\begin{equation}
   \dv{y}{t} + p(t) y(t) = q(t)
 \end{equation}
 where $t$ is the independent variable, $y(t)$ is the dependent variable, and $q(t)$ is a forcing function. If $q(t) = 0$, the equation is **homogeneous**; if not, it is **nonhomogeneous**. For given functions $p(t)$ and $q(t)$, a solution requires the additional input of the value of $y(t)$ at some chosen initial time (typically $t = 0$). Under general conditions we will outline below, the solution $y(t)$ exists and is unique. In the following, I will typically use a prime to indicate differentiation with respect to the independent variable.
@@ -17,7 +17,7 @@ One strategy for finding $y(t)$ is to seek to express the left-hand side of the 
     e^{P(t)} y(t) = Q(t) + c \equiv \int e^{P(t)} q(t) \dd{t}
 \end{equation*}
 - Multiply by $e^{-P(t)}$ to solve for $y(t)$:
-\begin{equation}\label{eq:integrating-factor}
+\begin{equation}
   y(t) = e^{-P(t)} (Q(t) + c)
 \end{equation}
 for arbitrary constant $c$.
@@ -47,15 +47,15 @@ The arrows show the derivative $y'$; the smooth curves show example solutions to
 ## Separation of Variables
 
 If the differential equation you seek to solve can be written in the form
-\begin{equation}\label{eq:separable}
+\begin{equation}
   a(y) y' + b(x) = 0
 \end{equation}
 we can effectively separate the variables as follows. If $A'(y) = a(y)$, then
-\begin{equation}\label{eq:dy}
+\begin{equation}
   \dv{[A(y)]}{x} = \dv{A}{y} \dv{y}{x} = a(y) y'
 \end{equation}
 by the chain rule. So,
-\begin{equation}\label{eq:sep}
+\begin{equation}
   \dv{[A(y)]}{x} = - \dv{B}{x} = -b(x)
   \qquad\longrightarrow\qquad
   A(y) + B(x) = C

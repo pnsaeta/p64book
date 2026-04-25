@@ -1,7 +1,7 @@
 # PDEs III — the Wave Equation
 
 Many systems are well described by the linear wave equation,
-\begin{equation}\label{eq:wave}
+\begin{equation}
   \nabla^2 \psi = \frac{1}{v^2} \pdvs{\psi}{t}
 \end{equation}
 where $v$ is the wave speed and $\psi$ is something that's waving.
@@ -22,7 +22,7 @@ By a similar argument, each of the terms on the left must separately be a consta
   T(t) &= e^{-i \omega t} 
 \end{align*}
 where to satisfy [Eq. (%s)](#eq:cartesians), we must have
-\begin{equation}\label{eq:k}
+\begin{equation}
   \boxed{k_x^2 + k_y^2 + k_z^2 = \frac{\omega^2}{v^2}}
 \end{equation}
 which is called the **dispersion relation**. It describes how frequencies $\omega$ depend on wave vectors $\vb{k}$.
@@ -35,14 +35,15 @@ In more compact notation, the solutions are **plane waves** of the form
 For sound waves in a fluid, this scalar version of the wave equation is appropriate. However, in a material that resists shearing forces, such as a solid, the amplitude for a given $\vb{k}$ is not a scalar but a vector. Actually, in that case we have to go back to the differential equation and include both compressive and shear forces, which generally makes the velocity of the wave different depending on whether the wave is transverse or longitudinal. This sort of problem is developed at length in **Fields and Waves**, *Physics 154*.
 
 In the case of light waves, what's waving? The electric and magnetic fields. We usually take $\psi$ to represent the electric field vector, in which case the amplitude $A_{\vb{k}}$ must itself be a vector. However, Gauss's law,
-\begin{equation}\label{eq:gauss}
+\begin{equation}
   \div\vb{E} = 0
 \end{equation}
 forces the wave to be transverse. The argument is straightforward. With $\vb{E}$ playing the role of $\psi$ in [Eq. (%s)](#eq:planewaves), Gauss's law requires
-\begin{equation}\label{eq:transverse}
-  \div\vb{E} = \pdv{E_x}{x} + \pdv{E_y}{y} + \pdv{E_z}{z} = (ik_x A_x  + i k_y A_y + i k_z A_z)e^{i(\vb{k}\cdot\vb{r}-\omega t)}
-   = i \vb{k}\cdot\vb{A}_{\vb{k}} e^{i(\vb{k}\cdot\vb{r}-\omega t)} = 0
-\end{equation}
+\begin{align*}
+  \div\vb{E} &= \pdv{E_x}{x} + \pdv{E_y}{y} + \pdv{E_z}{z}\\
+  &= (ik_x A_x  + i k_y A_y + i k_z A_z)e^{i(\vb{k}\cdot\vb{r}-\omega t)}\\
+  &= i \vb{k}\cdot\vb{A}_{\vb{k}} e^{i(\vb{k}\cdot\vb{r}-\omega t)} = 0
+\end{align*}
 For the divergence to vanish, $\vb{k}\cdot\vb{A}_{\vb{k}} = 0$, so the electric field must be perpendicular to the direction of propagation $\vb{k}$.
 A general solution to the wave equation for light is a superposition of plane waves that satisfy the dispersion relation $\omega = c k$, with two transverse components for each wave vector $\vb{k}$.
 
@@ -94,7 +95,7 @@ Finally, the radial equation becomes
 \end{equation*}
 The quantity $kr = x$ is dimensionless. Noting that
 \begin{equation*}
-    \dv{R}{r} = k \dv{R}{kr} = k \dv{R}{x}
+    \dv{R}{r} = k \dv{R}{(kr)} = k \dv{R}{x}
 \end{equation*}
 and taking $y(x) = R(kr)$, we get finally **Bessel's equation** in its standard form
 \begin{equation}
@@ -151,11 +152,11 @@ If the domain of solution includes the origin, then we must rule out the Neumann
 
 It is possible to show the following relationships among Bessel functions $Z_n(x)$, where $Z$ can represent either Bessel functions of the first kind ($J_n$) or of the second kind ($Y_n$):
 \begin{align*}
-  Z_{n-1}(x) + Z_{n+1}(x) &= \frac{2n}{x} Z_n(x) \label{eq:bes1} \\
-  Z_{n-1}(x) - Z_{n+1}(x) &= 2 Z'_n(x) \label{eq:bes2}
+  Z_{n-1}(x) + Z_{n+1}(x) &= \frac{2n}{x} Z_n(x)  \\
+  Z_{n-1}(x) - Z_{n+1}(x) &= 2 Z'_n(x) 
 \end{align*}
 There is an integral representation of Bessel functions,
-\begin{equation}\label{eq:bes3}
+\begin{equation}
 J_n(x) = \frac{1}{2\pi} \int_{0}^{2\pi} \cos(x \sin\theta - n\theta) \dd{\theta}
 \end{equation}
 and asymptotic forms, such as
@@ -180,13 +181,13 @@ A uniform thin drumhead is stretched across a circular rim of radius $a$. The wa
 becomes $\Theta = 1$ and $n = 0$.
 
 Because the drumhead includes the origin, we must rule out Neumann functions in the expansion for the solution, which will therefore take the form
-\begin{equation}\label{eq:symmetric}
+\begin{equation}
   z(r, t) = \sum_{\nu=1}^{\infty} b_{\nu} J_0\left(k_\nu r\right) \cos(v k_\nu t)
 \end{equation}
 where $k_\nu = \alpha_\nu / a$ and $\alpha_\nu$ is the $\nu$th zero of $J_0(x)$. By using only cosines for the time dependence, I am assuming that the initial displacement of the head is nonzero, but that it is initially at rest.
 
 To determine the unknown coefficients $b_\nu$, we must solve
-\begin{equation}\label{eq:initial}
+\begin{equation}
   z(r, 0) = f(r) = \sum_{\nu=1}^{\infty} b_{\nu} J_0\left(\alpha_\nu r/a\right)
 \end{equation}
 for the initial displacement function $f(r)$.
@@ -333,4 +334,4 @@ ani = FuncAnimation(fig, update, frames=np.linspace(0., 42, 201),
                     init_func=init, interval=50, blit=True)
 ~~~~
 
-Next: [Combining Fourier Transforms and PDEs](./PD-PD4.md)
+

@@ -17,12 +17,18 @@ and this is indeed a satisfactory form. However, other definitions are possible,
 
 ## Examples
 
-\begin{align*}
-    \Vert (a_1, \ldots, a_n) \Vert &= \sqrt{ \sum_{k=1}^n |a_k|^2} \\
-    \Vert (a_1, \ldots, a_n) \Vert &= \sum_{k=1}^n |a_k| \label{eq:USPS} \\
-    \Vert (a_1, \ldots, a_n) \Vert &= \text{max}_{k=1}^n |a_k|  \\
-    \Vert (a_1, \ldots, a_n) \Vert &= \text{max}_{k=1}^n k|a_k|
-\end{align*}
+\begin{equation*}
+    \Vert (a_1, \ldots, a_n) \Vert = \sqrt{ \sum_{k=1}^n |a_k|^2}
+\end{equation*}
+\begin{equation}
+    \Vert (a_1, \ldots, a_n) \Vert = \sum_{k=1}^n |a_k| \label{eq:USPS}
+\end{equation}
+\begin{equation*}
+    \Vert (a_1, \ldots, a_n) \Vert = \text{max}_{k=1}^n |a_k|
+\end{equation*}
+\begin{equation*}
+    \Vert (a_1, \ldots, a_n) \Vert = \text{max}_{k=1}^n k|a_k|
+\end{equation*}
 
 You may confirm that each of these definitions satisfies all three required properties to be a norm.
 As Nearing points out, "the United States Postal Service prefers a variation on [Eq. (%s)](#eq:USPS)", which makes good sense in a place like Manhattan, though not as much in Boston.
@@ -62,7 +68,7 @@ Does it satisfy all four required properties for a scalar product? Can you defin
 ## Cauchy-Schwartz Inequality
 
 The **Cauchy-Schwartz inequality** (the **triangle inequality**) is
-\begin{equation} \label{eq:cauchy-schwartz}
+\begin{equation} 
   |\ev{\vb{u}, \vb{v}}| \le \Vert\vb{u}\Vert  \Vert\vb{v}\Vert
 \end{equation}
 It says that the hypotenuse is (generally) shorter than the sum of the lengths of the other two sides of a triangle. You can prove it by considering

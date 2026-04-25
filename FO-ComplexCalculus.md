@@ -159,7 +159,7 @@ But by [Eq. (%s)](#eq:CR3), the quantity in parentheses is zero. A similar argum
 ## Cauchy's Integral Formula
 
 Cauchy's integral formula holds that
-\begin{equation}\label{eq:CauchyInt}
+\begin{equation}
   f(z_0) = \frac{1}{2\pi i} \underset{C}{\oint} \frac{f(z)}{z-z_0} \dd{z}
 \end{equation}
 where the function $f(z)$ must be analytic on the closed contour $C$ and in its interior, the point $z_0$ is inside $C$, and $C$ is traversed in the counterclockwise direction.

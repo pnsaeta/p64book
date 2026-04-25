@@ -171,15 +171,15 @@ Each term in the product is of the form $t_{mn} = (e^{i m \pi/4} - e^{i n \pi/4}
 
 Using this expression to evaluate the denominators, we have
 \begin{align*}
-d_1 &= t_{13} t_{15} t_{17} = (-2i)^3 e^{i(18)\pi/8}\sin(\pi/4) \sin(\pi/2) \sin(3\pi/4)
-= 8i e^{i\pi/4} \frac12 = 4i e^{i\pi/4} = 4 e^{i 3\pi/4} \\
-d_2 &= t_{31} t_{35} t_{37} = (-2i)^3 e^{i(22)\pi/8}\sin(-\pi/4) \sin(\pi/4) \sin(\pi/2)
-= 8i e^{i3\pi/4} \times -\frac12 = 4 e^{i\pi/4}
+d_1 &= t_{13} t_{15} t_{17} = (-2i)^3 e^{i(18)\pi/8}\sin(\pi/4) \sin(\pi/2) \sin(3\pi/4)\\
+  &= 8i e^{i\pi/4} \frac12 = 4i e^{i\pi/4} = 4 e^{i 3\pi/4} \\
+d_2 &= t_{31} t_{35} t_{37} = (-2i)^3 e^{i(22)\pi/8}\sin(-\pi/4) \sin(\pi/4) \sin(\pi/2) \\
+&= 8i e^{i3\pi/4} \times -\frac12 = 4 e^{i\pi/4}
 \end{align*}
 These values are the reciprocals of the residues we found before.
 
 By the residue theorem, therefore,
-\begin{equation}\label{eq:voila}
+\begin{equation}
   J = 2 \pi i  e^{-i\pi/2} \left( \frac{e^{i\pi/4} + e^{-i\pi/4}}{4}  \right)
   = \frac{\pi}{2} 2 \cos(\pi/4) = \frac{\pi}{\sqrt{2}}
 \end{equation}
@@ -244,18 +244,30 @@ You can readily see that the numerical integration agrees well with the exact va
 
 ## Problems
 
-1. Evaluate $\displaystyle \int_{0}^{\infty} \frac{1}{1 + x^6}\dd{x}$. [*Ans:* $\pi/3$]
+:::{exercise}
+Evaluate $\displaystyle \int_{0}^{\infty} \frac{1}{1 + x^6}\dd{x}$. [*Ans:* $\pi/3$]
+:::
 
-2. Show that $\displaystyle \int_0^\infty \frac{\sin x}{x}\dd{x} = \frac{\pi}{2}$.
+:::{exercise}
+Show that $\displaystyle \int_0^\infty \frac{\sin x}{x}\dd{x} = \frac{\pi}{2}$.
+:::
 
-3. Show that $\displaystyle  \int_0^\infty \sin x^2 \dd{x} = \int_0^\infty \cos x^2\dd{x} = \frac12 \sqrt{\frac{\pi}{2}}$. Hint: consider a path that returns to the origin along the line $x = y$.
+:::{exercise}
+Show that $\displaystyle  \int_0^\infty \sin x^2 \dd{x} = \int_0^\infty \cos x^2\dd{x} = \frac12 \sqrt{\frac{\pi}{2}}$. Hint: consider a path that returns to the origin along the line $x = y$.
+:::
 
-4. Show that $\displaystyle \int_0^{2\pi} \cos^{2n}\theta\dd{\theta} = \frac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdots(2n)} 2\pi$ for $n = 1, 2, 3, \ldots$.
+:::{exercise}
+Show that $\displaystyle \int_0^{2\pi} \cos^{2n}\theta\dd{\theta} = \frac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdots(2n)} 2\pi$ for $n = 1, 2, 3, \ldots$.
+:::
 
-5. If $f(z) = u(x,y) + i v(x,y)$ is analytic in a region, prove that $u$ and $v$ are harmonic in the region. A harmonic function $g(x,y)$ is one that satisfies $\displaystyle \pdvs{g}{x} + \pdvs{g}{y} = 0$.
+:::{exercise}
+If $f(z) = u(x,y) + i v(x,y)$ is analytic in a region, prove that $u$ and $v$ are harmonic in the region. A harmonic function $g(x,y)$ is one that satisfies $\displaystyle \pdvs{g}{x} + \pdvs{g}{y} = 0$.
+:::
 
-6. Evaluate $\displaystyle \oint_C \frac{e^z}{(z^2+\pi^2)^2}\dd{z}$ where $C$ is the circle $\|z\|=6$.
+:::{exercise}
+Evaluate $\displaystyle \oint_C \frac{e^z}{(z^2+\pi^2)^2}\dd{z}$ where $C$ is the circle $\|z\|=6$.
+:::
 
-7. Evaluate $\displaystyle \frac{1}{2\pi i} \oint_C \frac{e^{zt}}{(z^2+1)^2}\dd{z}$ if $t > 0$ and $ C $ is the circle $\| z \| =3 $.
-
-Next: [Fourier Transforms](./FO-FourierTransforms.md)
+:::{exercise}
+Evaluate $\displaystyle \frac{1}{2\pi i} \oint_C \frac{e^{zt}}{(z^2+1)^2}\dd{z}$ if $t > 0$ and $ C $ is the circle $\| z \| =3 $.
+:::

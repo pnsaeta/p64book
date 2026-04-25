@@ -41,7 +41,7 @@ to be *exactly* 80 years. You can then use Kepler's third
 law
 \begin{equation}
 	T^{2} = \frac{4\pi^{2} \mu}{k} a^{3}
-	\label{eq:KeplerIII}
+	
 \end{equation}
 to figure out the necessary orbital parameters. In this
 expression, $\mu$ is the reduced mass of the two stars (their

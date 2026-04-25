@@ -64,7 +64,7 @@ the damping force on a particle of mass $m$ is proportional to the particle’s
 velocity,
 \begin{equation}
   f(v) = -b v
-  \label{eq:damping}
+  
 \end{equation}
 where $b$ is a constant whose dimensions in SI units would be newton-seconds per
 meter. This viscous damping force is definitely not independent of the particle’s

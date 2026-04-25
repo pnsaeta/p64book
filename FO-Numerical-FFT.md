@@ -5,12 +5,12 @@ The Fourier transform takes a function in the time (spatial) domain and transfor
   \tilde{f}(\omega) = \int_{-\infty}^\infty f(t) e^{i\omega t} \dd{t}  \label{eq:nft1}
 \end{equation}
 \begin{equation}
-  f(t) = \frac{1}{2\pi} \int_{-\infty}^\infty  \tilde{f}(\omega) e^{-i\omega t}\dd{\omega} \label{eq:nft2}
+  f(t) = \frac{1}{2\pi} \int_{-\infty}^\infty  \tilde{f}(\omega) e^{-i\omega t}\dd{\omega} 
 \end{equation}
 and discussed on [the page on Fourier Transforms](./FO-FourierTransforms.md).
 
 We commonly consider functions of time, which may or may not be periodic, but which may be quasi-periodic, such as the sounds from a musical instrument. After all, they don't go on forever, so they can't be composed of pure tones! Typically, we sample such functions at a fixed sampling rate. For example, suppose we consider the function
-\begin{equation}\label{eq:fft1}
+\begin{equation}
   f(t) = \sin(2\pi \nu t) + \frac14 \sin(6 \pi \nu t)
 \end{equation}
 where the frequency $ \nu $ is 4 Hz. To keep things modest, we'll divide the time interval between 0 and 1 into 128 equal intervals:
@@ -51,7 +51,7 @@ fig.align_ylabels(axs);
 :width: 500px
 :label: raw-fft
 
-The output of the `fft` command on the input 128-point array plotted in [Figure %s](#source-wave).
+The output of the `fft` command on the input 128-point array plotted in [Figure %s](#source-wave). Note the tiny scale of the real part of the transform.
 :::
 
 The upper panel of [Figure %s](#raw-fft) shows the real part of the output of the `fft` function; the lower panel the imaginary part. Notice that the real part is just noise. You may also notice that the plot seems to have left-right mirror symmetry.
@@ -235,7 +235,7 @@ Computation of the FFT and the inverse FFT for a sinusoidal input whose period i
 ## Nyquist frequency
 
 If the data aren't sampled fast enough, the discrete samples will not be able to faithfully represent the underlying signal, as illustrated in [Figure %s](#ft-alias). In the illustrated case, the true signal goes through more than a full oscillation during each sampling interval. That full oscillation is lost in sampling this slowly. The **Nyquist theorem** holds that the maximum frequency that can be represented is given by
-\begin{equation}\label{eq:Nyquist}
+\begin{equation}
   \nu_{\rm Nyquist} = \frac{1}{2 \, \tau}
 \end{equation}
 where $\tau$ is the sampling period. In other words, **the Nyquist frequency corresponds to having two samples in a period**. Signals at frequencies greater than the Nyquist frequency are **aliased** to frequencies at the Nyquist frequency or lower; they fold back into the lower-frequency region. Aliasing can cause major headaches when your signal has high-frequency components that exceed the Nyquist frequency.
@@ -248,7 +248,7 @@ Illustration of aliasing. The blue curve represents the true source signal, the 
 :::
 
 All is not lost, however. If you can pass your signal through a low-pass filter that eliminates frequencies above the Nyquist frequency, then you can take advantage of an absolutely amazing theorem called **the sampling theorem**. If you are sampling a **bandwidth-limited** signal (meaning that it has no Fourier components above the Nyquist frequency), then the function is faithfully represented by the evenly spaced samples. The function is fully characterized by its samples $f_n = f(n \, \tau)$ via
-\begin{equation}\label{eq:sampling}
+\begin{equation}
   f(t) = \sum_{n=-\infty}^{\infty} f_n \frac{\sin \left[2\pi \nu_{\rm Nyquist} (t - n \, \tau)\right]}{2\pi \nu_{\rm Nyquist} (t - n\, \tau)}
 \end{equation}
 which is a sum of sinc functions with unit amplitude at $t - n\tau$ and zero amplitude at $t - m\tau$ for all integers $m \ne n$.
